@@ -78,31 +78,6 @@ export const AmenitiesSection: React.FC<AmenitiesProps> = ({ lang }) => {
           ))}
         </div>
 
-        {/* Special In-Villa Dining Feature Banner */}
-        <div className="mt-12 bg-stone-900 text-white rounded-2xl p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6 border border-stone-800">
-          <div className="space-y-2 text-center md:text-left">
-            <span className="text-[11px] uppercase tracking-widest text-[#E8D7BE] font-semibold">
-              Signature Experience
-            </span>
-            <h3 className="text-xl sm:text-2xl font-serif-luxury">
-              {lang === 'ID'
-                ? 'Ingin Menikmati Sarapan Terapung (Floating Breakfast)?'
-                : 'Looking for a Signature Floating Breakfast?'}
-            </h3>
-            <p className="text-xs sm:text-sm text-stone-300 font-light max-w-xl">
-              {lang === 'ID'
-                ? 'Abadikan momen istimewa Anda di kolam renang dengan baki terapung eksklusif berisi hidangan lezat dan minuman segar. Cukup konfirmasikan ke WhatsApp tim kami saat reservasi.'
-                : 'Capture memorable poolside mornings with our curated floating breakfast tray and fresh beverages. Simply confirm with our team via WhatsApp when booking.'}
-            </p>
-          </div>
-          <a
-            href="#reservation"
-            className="px-6 py-3 rounded-lg bg-[#E8D7BE] hover:bg-[#F3E5CE] text-stone-950 font-semibold text-xs tracking-wider uppercase transition-colors shrink-0 whitespace-nowrap shadow-sm"
-          >
-            {lang === 'ID' ? 'Pesan Pengalaman Ini' : 'Request This Experience'}
-          </a>
-        </div>
-
       </div>
     </section>
   );

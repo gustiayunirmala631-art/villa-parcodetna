@@ -5,12 +5,12 @@ export const VILLA_INFO = {
   officialName: "Parco d'Etna Villa",
   subtitle: "Entire 3-Bedroom Luxury Private Pool Villa Yogyakarta",
   tagline: "Sebuah Oase Ketenangan & Kemewahan Tropis di Yogyakarta",
-  address: "Sleman, Daerah Istimewa Yogyakarta 55581, Indonesia",
-  shortLocation: "Yogyakarta, Indonesia",
+  address: "Jl. Kenanga Candi 3, Candi, Sardonoharjo, Kec. Ngaglik, Kabupaten Sleman, Daerah Istimewa Yogyakarta 55581, Indonesia",
+  shortLocation: "Ngaglik, Sleman, Yogyakarta",
   phoneDisplay: "+62 822-3456-2202",
   phoneRaw: "6282234562202",
   agodaUrl: "https://www.agoda.com/sh-app/R6UiFnKRiF2",
-  email: "reservations@villaparcodetna.com",
+  email: "parcodetna.villa@gmail.com",
   instagram: "@villaparcodetna",
   coordinates: {
     lat: -7.7097627,
@@ -23,10 +23,11 @@ export const VILLA_INFO = {
   rating: 4.9,
   agodaScore: 9.7, // Skor resmi Agoda
   totalReviews: 248,
-  // Base rates synchronized with Agoda (Weekday rate: Rp 1.350.000)
-  baseRateIdr: 1350000,
-  baseRateUsd: 88,
-  weekendMultiplier: 1.15, // Penyesuaian akhir pekan sesuai Agoda
+  // Base rates synchronized with Agoda (Weekday: Rp 1.400.000, Weekend: Rp 1.800.000)
+  baseRateIdr: 1400000,
+  baseRateUsd: 90,
+  weekendRateIdr: 1800000,
+  weekendRateUsd: 115,
 };
 
 // All photos taken directly from Agoda CDN (pix8.agoda.net/hotelImages/83156216/...)
@@ -183,10 +184,9 @@ export function calculateAgodaLivePrice(checkInStr: string, checkOutStr: string)
   for (let i = 0; i < nights; i++) {
     const dayOfWeek = cur.getDay(); // 5 = Jumat, 6 = Sabtu
     const isWeekend = dayOfWeek === 5 || dayOfWeek === 6;
-    const multiplier = isWeekend ? VILLA_INFO.weekendMultiplier : 1.0;
 
-    totalRateIdr += Math.round(VILLA_INFO.baseRateIdr * multiplier);
-    totalRateUsd += Math.round(VILLA_INFO.baseRateUsd * multiplier);
+    totalRateIdr += isWeekend ? VILLA_INFO.weekendRateIdr : VILLA_INFO.baseRateIdr;
+    totalRateUsd += isWeekend ? VILLA_INFO.weekendRateUsd : VILLA_INFO.baseRateUsd;
     cur.setDate(cur.getDate() + 1);
   }
 

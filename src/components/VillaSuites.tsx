@@ -4,7 +4,6 @@ import {
   VILLA_SINGLE_UNIT,
   VILLA_INFO,
   calculateAgodaLivePrice,
-  getLocalDateOffset,
   addDaysToDateString,
   buildAgodaUrl,
 } from '../data/villaData';
@@ -13,30 +12,26 @@ import { ImageWithFallback } from './ImageWithFallback';
 interface VillaSuitesProps {
   lang: 'ID' | 'EN';
   currency: 'IDR' | 'USD';
+  checkIn: string;
+  checkOut: string;
+  todayStr: string;
+  guests: number;
+  onCheckInChange: (val: string) => void;
+  onCheckOutChange: (val: string) => void;
 }
 
-export const VillaSuites: React.FC<VillaSuitesProps> = ({ lang, currency }) => {
+export const VillaSuites: React.FC<VillaSuitesProps> = ({
+  lang,
+  currency,
+  checkIn,
+  checkOut,
+  todayStr,
+  guests,
+  onCheckInChange,
+  onCheckOutChange,
+}) => {
   const [activeImageIdx, setActiveImageIdx] = useState(0);
-
-  const todayStr = getLocalDateOffset(0);
-  const [checkIn, setCheckIn] = useState(() => getLocalDateOffset(2));
-  const [checkOut, setCheckOut] = useState(() => getLocalDateOffset(5));
   const [isRefreshing, setIsRefreshing] = useState(false);
-
-  const handleCheckInChange = (val: string) => {
-    if (!val) return;
-    const safeIn = val < todayStr ? todayStr : val;
-    setCheckIn(safeIn);
-    if (checkOut <= safeIn) {
-      setCheckOut(addDaysToDateString(safeIn, 1));
-    }
-  };
-
-  const handleCheckOutChange = (val: string) => {
-    if (!val) return;
-    const minOut = addDaysToDateString(checkIn, 1);
-    setCheckOut(val < minOut ? minOut : val);
-  };
 
   const livePrice = calculateAgodaLivePrice(checkIn, checkOut);
 
@@ -50,10 +45,10 @@ export const VillaSuites: React.FC<VillaSuitesProps> = ({ lang, currency }) => {
   const currentImg = VILLA_SINGLE_UNIT.images[activeImageIdx] || VILLA_SINGLE_UNIT.featuredImage;
 
   // Real-time deep link to Agoda with valid query params
-  const agodaLiveUrl = buildAgodaUrl(checkIn, checkOut, 4);
+  const agodaLiveUrl = buildAgodaUrl(checkIn, checkOut, guests);
 
   // WhatsApp inquiry prefilled with single unit and live calculated stay price
-  const waInquiryText = `Halo Villa Parcodetna Yogyakarta,\nSaya ingin reservasi:\n*${VILLA_SINGLE_UNIT.name}*\n- Check-in: ${checkIn}\n- Check-out: ${checkOut} (${livePrice.nights} Malam)\n- Estimasi Harga Sinkron Agoda: ${currency === 'IDR' ? `Rp ${livePrice.totalStayIdr.toLocaleString('id-ID')}` : `$${livePrice.totalStayUsd}`}\nMohon konfirmasi ketersediaan unit untuk tanggal tersebut. Terima kasih.`;
+  const waInquiryText = `Halo Villa Parcodetna Yogyakarta,\nSaya ingin reservasi:\n*${VILLA_SINGLE_UNIT.name}*\n- Check-in: ${checkIn}\n- Check-out: ${checkOut} (${livePrice.nights} Malam)\n- Jumlah Tamu: ${guests} Orang\n- Estimasi Harga Sinkron Agoda: ${currency === 'IDR' ? `Rp ${livePrice.totalStayIdr.toLocaleString('id-ID')}` : `$${livePrice.totalStayUsd}`}\nMohon konfirmasi ketersediaan unit untuk tanggal tersebut. Terima kasih.`;
   const waInquiryUrl = `https://wa.me/${VILLA_INFO.phoneRaw}?text=${encodeURIComponent(waInquiryText)}`;
 
   return (
@@ -222,7 +217,7 @@ export const VillaSuites: React.FC<VillaSuitesProps> = ({ lang, currency }) => {
                           type="date"
                           value={checkIn}
                           min={todayStr}
-                          onChange={(e) => handleCheckInChange(e.target.value)}
+                          onChange={(e) => onCheckInChange(e.target.value)}
                           className="bg-transparent text-xs text-stone-800 w-full focus:outline-none min-w-0"
                         />
                       </div>
@@ -237,7 +232,7 @@ export const VillaSuites: React.FC<VillaSuitesProps> = ({ lang, currency }) => {
                           type="date"
                           min={addDaysToDateString(checkIn, 1)}
                           value={checkOut}
-                          onChange={(e) => handleCheckOutChange(e.target.value)}
+                          onChange={(e) => onCheckOutChange(e.target.value)}
                           className="bg-transparent text-xs text-stone-800 w-full focus:outline-none min-w-0"
                         />
                       </div>

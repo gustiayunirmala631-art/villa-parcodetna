@@ -84,7 +84,9 @@ export const Footer: React.FC<FooterProps> = ({ lang }) => {
               </div>
               <div className="flex items-center gap-2">
                 <Mail className="w-4 h-4 text-stone-400 shrink-0" />
-                <span>{VILLA_INFO.email}</span>
+                <a href={`mailto:${VILLA_INFO.email}`} className="hover:text-white transition-colors">
+                  {VILLA_INFO.email}
+                </a>
               </div>
               <div className="flex items-center gap-2">
                 <Instagram className="w-4 h-4 text-stone-400 shrink-0" />
@@ -141,11 +143,11 @@ export const Footer: React.FC<FooterProps> = ({ lang }) => {
       {/* Privacy & Terms Modal */}
       {legalModal && (
         <div
-          className="fixed inset-0 z-50 bg-stone-950/80 backdrop-blur-sm flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 bg-stone-950/80 backdrop-blur-sm flex items-center justify-center p-4 animate-fade-in-smooth"
           onClick={() => setLegalModal(null)}
         >
           <div
-            className="bg-stone-900 border border-stone-700 rounded-2xl max-w-lg w-full p-6 text-stone-200 shadow-2xl space-y-4"
+            className="bg-stone-900 border border-stone-700 rounded-2xl max-w-lg w-full p-6 text-stone-200 shadow-2xl space-y-4 animate-fade-up"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between border-b border-stone-800 pb-3">

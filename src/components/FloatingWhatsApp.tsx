@@ -30,7 +30,7 @@ export const FloatingWhatsApp: React.FC<FloatingWhatsAppProps> = ({ lang = 'ID' 
       
       {/* Concierge Popover Window */}
       {isOpen && (
-        <div className="mb-3 w-[calc(100vw-2rem)] sm:w-96 max-w-sm bg-white rounded-2xl shadow-2xl border border-stone-200 overflow-hidden animate-in fade-in slide-in-from-bottom-4 duration-200">
+        <div className="mb-3 w-[calc(100vw-2rem)] sm:w-96 max-w-sm bg-white rounded-2xl shadow-2xl border border-stone-200 overflow-hidden animate-fade-up">
           
           {/* Header */}
           <div className="bg-stone-900 text-white p-4 flex items-center justify-between">
@@ -88,16 +88,6 @@ export const FloatingWhatsApp: React.FC<FloatingWhatsAppProps> = ({ lang = 'ID' 
                   className="text-left text-xs p-2 rounded-lg bg-white hover:bg-emerald-50 hover:text-emerald-800 border border-stone-200 hover:border-emerald-300 text-stone-700 transition-colors"
                 >
                   {lang === 'ID' ? '🗓 Cek Ketersediaan Kamar' : '🗓 Check Room Availability'}
-                </button>
-                <button
-                  onClick={() =>
-                    handleQuickClick(
-                      'Halo Villa Parcodetna, saya ingin menanyakan paket Honeymoon dengan Floating Breakfast.'
-                    )
-                  }
-                  className="text-left text-xs p-2 rounded-lg bg-white hover:bg-emerald-50 hover:text-emerald-800 border border-stone-200 hover:border-emerald-300 text-stone-700 transition-colors"
-                >
-                  {lang === 'ID' ? '🌸 Paket Romantic & Floating Breakfast' : '🌸 Romantic & Floating Breakfast'}
                 </button>
                 <a
                   href={VILLA_INFO.agodaUrl}

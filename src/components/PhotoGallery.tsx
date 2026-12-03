@@ -26,10 +26,13 @@ export const PhotoGallery: React.FC<GalleryProps> = ({ lang }) => {
     ? GALLERY_ITEMS
     : GALLERY_ITEMS.filter((item) => item.category === activeCategory);
 
-  // Keyboard navigation for lightbox
+  // Keyboard navigation & body scroll lock for lightbox
   useEffect(() => {
+    if (lightboxIndex === null) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (lightboxIndex === null) return;
       if (e.key === 'Escape') setLightboxIndex(null);
       if (e.key === 'ArrowRight') {
         setLightboxIndex((prev) => (prev !== null && prev < filteredItems.length - 1 ? prev + 1 : 0));
@@ -39,7 +42,10 @@ export const PhotoGallery: React.FC<GalleryProps> = ({ lang }) => {
       }
     };
     window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', handleKeyDown);
+    };
   }, [lightboxIndex, filteredItems.length]);
 
   const currentLightboxItem: GalleryItem | null =
@@ -122,10 +128,16 @@ export const PhotoGallery: React.FC<GalleryProps> = ({ lang }) => {
 
       {/* Fullscreen Lightbox Modal */}
       {currentLightboxItem && lightboxIndex !== null && (
-        <div className="fixed inset-0 z-50 bg-stone-950/95 backdrop-blur-md flex flex-col justify-between p-3 sm:p-8 animate-in fade-in duration-200">
+        <div
+          onClick={() => setLightboxIndex(null)}
+          className="fixed inset-0 z-50 bg-stone-950/95 backdrop-blur-md flex flex-col justify-between p-3 sm:p-8 animate-fade-in-smooth"
+        >
           
           {/* Lightbox Top Bar */}
-          <div className="flex items-center justify-between text-white border-b border-stone-800 pb-3 max-w-6xl mx-auto w-full">
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="flex items-center justify-between text-white border-b border-stone-800 pb-3 max-w-6xl mx-auto w-full"
+          >
             <div>
               <span className="text-[10px] uppercase tracking-widest text-[#E8D7BE] block">
                 {currentLightboxItem.categoryLabel} ·{' '}
@@ -150,11 +162,12 @@ export const PhotoGallery: React.FC<GalleryProps> = ({ lang }) => {
           <div className="relative flex items-center justify-center flex-1 my-2 sm:my-4 max-w-5xl mx-auto w-full">
             {/* Prev Button */}
             <button
-              onClick={() =>
+              onClick={(e) => {
+                e.stopPropagation();
                 setLightboxIndex((prev) =>
                   prev !== null && prev > 0 ? prev - 1 : filteredItems.length - 1
-                )
-              }
+                );
+              }}
               className="absolute left-1 sm:left-4 z-10 p-2 sm:p-3 rounded-full bg-stone-900/80 hover:bg-stone-800 text-white border border-stone-700/60 transition-colors shadow-lg"
               aria-label={lang === 'ID' ? 'Foto Sebelumnya' : 'Previous Photo'}
             >
@@ -162,7 +175,10 @@ export const PhotoGallery: React.FC<GalleryProps> = ({ lang }) => {
             </button>
 
             {/* Main Lightbox Image */}
-            <div className="max-h-[65vh] sm:max-h-[70vh] max-w-full rounded-xl overflow-hidden shadow-2xl border border-stone-800 flex items-center justify-center">
+            <div
+              onClick={(e) => e.stopPropagation()}
+              className="max-h-[65vh] sm:max-h-[70vh] max-w-full rounded-xl overflow-hidden shadow-2xl border border-stone-800 flex items-center justify-center animate-fade-up"
+            >
               <img
                 src={currentLightboxItem.imageUrl}
                 alt={currentLightboxItem.title}
@@ -172,11 +188,12 @@ export const PhotoGallery: React.FC<GalleryProps> = ({ lang }) => {
 
             {/* Next Button */}
             <button
-              onClick={() =>
+              onClick={(e) => {
+                e.stopPropagation();
                 setLightboxIndex((prev) =>
                   prev !== null && prev < filteredItems.length - 1 ? prev + 1 : 0
-                )
-              }
+                );
+              }}
               className="absolute right-1 sm:right-4 z-10 p-2 sm:p-3 rounded-full bg-stone-900/80 hover:bg-stone-800 text-white border border-stone-700/60 transition-colors shadow-lg"
               aria-label={lang === 'ID' ? 'Foto Berikutnya' : 'Next Photo'}
             >
@@ -185,10 +202,13 @@ export const PhotoGallery: React.FC<GalleryProps> = ({ lang }) => {
           </div>
 
           {/* Lightbox Footer Caption */}
-          <div className="max-w-2xl mx-auto text-center text-xs sm:text-sm text-stone-300 font-light border-t border-stone-800/80 pt-2 sm:pt-3">
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="max-w-2xl mx-auto text-center text-xs sm:text-sm text-stone-300 font-light border-t border-stone-800/80 pt-2 sm:pt-3"
+          >
             <p className="line-clamp-2 sm:line-clamp-none">{currentLightboxItem.caption}</p>
             <div className="mt-1 text-[10px] text-stone-500">
-              {lang === 'ID' ? 'Ketuk panah untuk navigasi foto' : 'Tap arrows to navigate photos'}
+              {lang === 'ID' ? 'Ketuk area luar atau tombol ESC untuk menutup' : 'Tap outside or press ESC to close'}
             </div>
           </div>
 

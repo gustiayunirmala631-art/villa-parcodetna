@@ -1,49 +1,61 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { MessageCircle, Send, Calendar, Users, CheckCircle2, PhoneCall } from 'lucide-react';
 import {
   VILLA_INFO,
   VILLA_SINGLE_UNIT,
   calculateAgodaLivePrice,
-  getLocalDateOffset,
   addDaysToDateString,
 } from '../data/villaData';
 
 interface WhatsAppProps {
   lang: 'ID' | 'EN';
   currency: 'IDR' | 'USD';
+  checkIn: string;
+  checkOut: string;
+  todayStr: string;
+  guests: number;
+  onCheckInChange: (val: string) => void;
+  onCheckOutChange: (val: string) => void;
+  onGuestsChange: (n: number) => void;
 }
 
-export const WhatsAppBookingSection: React.FC<WhatsAppProps> = ({ lang, currency }) => {
-  const todayStr = getLocalDateOffset(0);
+export const WhatsAppBookingSection: React.FC<WhatsAppProps> = ({
+  lang,
+  currency,
+  checkIn,
+  checkOut,
+  todayStr,
+  guests,
+  onCheckInChange,
+  onCheckOutChange,
+  onGuestsChange,
+}) => {
   const maxGuests = VILLA_SINGLE_UNIT.maxGuests;
 
   const [guestName, setGuestName] = useState('');
-  const [checkIn, setCheckIn] = useState(() => getLocalDateOffset(2));
-  const [checkOut, setCheckOut] = useState(() => getLocalDateOffset(5));
-  const [adults, setAdults] = useState(4);
+  const [adults, setAdults] = useState(guests);
   const [children, setChildren] = useState(0);
   const [specialNotes, setSpecialNotes] = useState('');
 
-  const handleCheckInChange = (val: string) => {
-    if (!val) return;
-    const safeIn = val < todayStr ? todayStr : val;
-    setCheckIn(safeIn);
-    if (checkOut <= safeIn) {
-      setCheckOut(addDaysToDateString(safeIn, 1));
+  // Keep local adults/children aligned when guests changes from Hero
+  useEffect(() => {
+    if (adults + children !== guests) {
+      const clampedChildren = Math.min(children, Math.max(0, guests - 1));
+      setChildren(clampedChildren);
+      setAdults(Math.max(1, guests - clampedChildren));
     }
-  };
-
-  const handleCheckOutChange = (val: string) => {
-    if (!val) return;
-    const minOut = addDaysToDateString(checkIn, 1);
-    setCheckOut(val < minOut ? minOut : val);
-  };
+  }, [guests]);
 
   const handleAdultsChange = (newAdults: number) => {
+    const nextChildren = newAdults + children > maxGuests ? Math.max(0, maxGuests - newAdults) : children;
     setAdults(newAdults);
-    if (newAdults + children > maxGuests) {
-      setChildren(Math.max(0, maxGuests - newAdults));
-    }
+    setChildren(nextChildren);
+    onGuestsChange(Math.min(maxGuests, newAdults + nextChildren));
+  };
+
+  const handleChildrenChange = (newChildren: number) => {
+    setChildren(newChildren);
+    onGuestsChange(Math.min(maxGuests, adults + newChildren));
   };
 
   const maxAllowedChildren = Math.min(4, Math.max(0, maxGuests - adults));
@@ -147,7 +159,7 @@ export const WhatsAppBookingSection: React.FC<WhatsAppProps> = ({ lang, currency
                       type="date"
                       value={checkIn}
                       min={todayStr}
-                      onChange={(e) => handleCheckInChange(e.target.value)}
+                      onChange={(e) => onCheckInChange(e.target.value)}
                       className="w-full text-sm text-stone-900 focus:outline-none bg-transparent min-w-0"
                     />
                   </div>
@@ -165,7 +177,7 @@ export const WhatsAppBookingSection: React.FC<WhatsAppProps> = ({ lang, currency
                       type="date"
                       min={addDaysToDateString(checkIn, 1)}
                       value={checkOut}
-                      onChange={(e) => handleCheckOutChange(e.target.value)}
+                      onChange={(e) => onCheckOutChange(e.target.value)}
                       className="w-full text-sm text-stone-900 focus:outline-none bg-transparent min-w-0"
                     />
                   </div>
@@ -203,7 +215,7 @@ export const WhatsAppBookingSection: React.FC<WhatsAppProps> = ({ lang, currency
                       <Users className="w-4 h-4 text-stone-500 shrink-0" />
                       <select
                         value={children}
-                        onChange={(e) => setChildren(Number(e.target.value))}
+                        onChange={(e) => handleChildrenChange(Number(e.target.value))}
                         className="w-full text-sm text-stone-900 focus:outline-none bg-transparent"
                       >
                         {Array.from({ length: maxAllowedChildren + 1 }, (_, i) => i).map((num) => (

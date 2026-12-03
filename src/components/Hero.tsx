@@ -5,7 +5,6 @@ import {
   VILLA_SINGLE_UNIT,
   AGODA_PHOTOS,
   calculateAgodaLivePrice,
-  getLocalDateOffset,
   addDaysToDateString,
   buildAgodaUrl,
 } from '../data/villaData';
@@ -14,29 +13,27 @@ import { ImageWithFallback } from './ImageWithFallback';
 interface HeroProps {
   lang: 'ID' | 'EN';
   currency: 'IDR' | 'USD';
+  checkIn: string;
+  checkOut: string;
+  todayStr: string;
+  guests: number;
+  onCheckInChange: (val: string) => void;
+  onCheckOutChange: (val: string) => void;
+  onGuestsChange: (n: number) => void;
 }
 
-export const Hero: React.FC<HeroProps> = ({ lang, currency }) => {
-  const todayStr = getLocalDateOffset(0);
-  const [checkIn, setCheckIn] = useState(() => getLocalDateOffset(2));
-  const [checkOut, setCheckOut] = useState(() => getLocalDateOffset(5));
-  const [guests, setGuests] = useState(4);
+export const Hero: React.FC<HeroProps> = ({
+  lang,
+  currency,
+  checkIn,
+  checkOut,
+  todayStr,
+  guests,
+  onCheckInChange,
+  onCheckOutChange,
+  onGuestsChange,
+}) => {
   const [isSyncing, setIsSyncing] = useState(false);
-
-  const handleCheckInChange = (val: string) => {
-    if (!val) return;
-    const safeIn = val < todayStr ? todayStr : val;
-    setCheckIn(safeIn);
-    if (checkOut <= safeIn) {
-      setCheckOut(addDaysToDateString(safeIn, 1));
-    }
-  };
-
-  const handleCheckOutChange = (val: string) => {
-    if (!val) return;
-    const minOut = addDaysToDateString(checkIn, 1);
-    setCheckOut(val < minOut ? minOut : val);
-  };
 
   // Live price calculation synchronized with Agoda dates
   const livePrice = calculateAgodaLivePrice(checkIn, checkOut);
@@ -57,13 +54,14 @@ export const Hero: React.FC<HeroProps> = ({ lang, currency }) => {
 
   return (
     <section id="hero" className="relative min-h-screen flex flex-col justify-between pt-24 pb-12 overflow-hidden bg-stone-950">
-      {/* Background Photography with Official Agoda Photo */}
+      {/* Background Photography with Official Agoda Photo (Preloaded & Eager) */}
       <div className="absolute inset-0 z-0">
         <ImageWithFallback
+          priority
           src={AGODA_PHOTOS.exteriorHero}
           alt="Villa Parcodetna Yogyakarta Private Pool - Foto Asli Agoda"
           fallbackTitle="Villa Parcodetna Yogyakarta"
-          className="w-full h-full object-cover object-center scale-105 transition-transform duration-10000 ease-out"
+          className="w-full h-full object-cover object-center hero-slow-zoom"
           wrapperClassName="w-full h-full"
         />
         {/* Measured Scrim for contrast: subtle dark gradient overlay */}
@@ -148,7 +146,7 @@ export const Hero: React.FC<HeroProps> = ({ lang, currency }) => {
                     type="date"
                     value={checkIn}
                     min={todayStr}
-                    onChange={(e) => handleCheckInChange(e.target.value)}
+                    onChange={(e) => onCheckInChange(e.target.value)}
                     className="bg-transparent border-none text-white text-xs sm:text-sm focus:outline-none w-1/2 p-0 cursor-pointer min-w-0"
                   />
                   <span className="text-stone-500 shrink-0">-</span>
@@ -156,7 +154,7 @@ export const Hero: React.FC<HeroProps> = ({ lang, currency }) => {
                     type="date"
                     value={checkOut}
                     min={addDaysToDateString(checkIn, 1)}
-                    onChange={(e) => handleCheckOutChange(e.target.value)}
+                    onChange={(e) => onCheckOutChange(e.target.value)}
                     className="bg-transparent border-none text-white text-xs sm:text-sm focus:outline-none w-1/2 p-0 cursor-pointer min-w-0"
                   />
                 </div>
@@ -172,7 +170,7 @@ export const Hero: React.FC<HeroProps> = ({ lang, currency }) => {
                 <Users className="w-4 h-4 text-[#E8D7BE] shrink-0" />
                 <select
                   value={guests}
-                  onChange={(e) => setGuests(Number(e.target.value))}
+                  onChange={(e) => onGuestsChange(Number(e.target.value))}
                   className="bg-transparent border-none text-white text-xs sm:text-sm focus:outline-none w-full cursor-pointer"
                 >
                   {[1, 2, 3, 4, 5, 6, 7, 8].map((n) => (

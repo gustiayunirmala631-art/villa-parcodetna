@@ -5,6 +5,7 @@ interface ImageWithFallbackProps extends React.ImgHTMLAttributes<HTMLImageElemen
   fallbackTitle?: string;
   className?: string;
   wrapperClassName?: string;
+  priority?: boolean;
 }
 
 export const ImageWithFallback: React.FC<ImageWithFallbackProps> = ({
@@ -13,24 +14,25 @@ export const ImageWithFallback: React.FC<ImageWithFallbackProps> = ({
   fallbackTitle = 'Villa Parcodetna Yogyakarta',
   className = '',
   wrapperClassName = '',
+  priority = false,
   ...props
 }) => {
   const [error, setError] = useState(false);
-  const [loaded, setLoaded] = useState(false);
+  const [loaded, setLoaded] = useState(priority);
   const imgRef = useRef<HTMLImageElement | null>(null);
 
   useEffect(() => {
     setError(false);
-    if (imgRef.current?.complete && imgRef.current.naturalWidth > 0) {
+    if (priority || (imgRef.current?.complete && imgRef.current.naturalWidth > 0)) {
       setLoaded(true);
     } else {
       setLoaded(false);
     }
-  }, [src]);
+  }, [src, priority]);
 
   return (
-    <div className={`relative overflow-hidden bg-stone-200 ${wrapperClassName}`}>
-      {!loaded && !error && (
+    <div className={`relative overflow-hidden ${priority ? 'bg-stone-950' : 'bg-stone-200'} ${wrapperClassName}`}>
+      {!loaded && !error && !priority && (
         <div className="absolute inset-0 bg-stone-300/60 animate-pulse pointer-events-none" />
       )}
       
@@ -40,10 +42,12 @@ export const ImageWithFallback: React.FC<ImageWithFallbackProps> = ({
           src={src}
           alt={alt}
           referrerPolicy="no-referrer"
-          loading="lazy"
+          loading={priority ? 'eager' : 'lazy'}
+          fetchPriority={priority ? 'high' : 'auto'}
+          decoding="async"
           onLoad={() => setLoaded(true)}
           onError={() => setError(true)}
-          className={`transition-opacity duration-500 ${loaded ? 'opacity-100' : 'opacity-0'} ${className}`}
+          className={`${priority ? 'opacity-100' : `transition-opacity duration-500 ${loaded ? 'opacity-100' : 'opacity-0'}`} ${className}`}
           {...props}
         />
       ) : (

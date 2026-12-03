@@ -115,7 +115,7 @@ export const GoogleMapsSection: React.FC<MapsProps> = ({ lang }) => {
               </div>
 
               {copied && (
-                <div className="text-[11px] text-emerald-700 bg-emerald-50 px-3 py-1.5 rounded border border-emerald-200 animate-in fade-in">
+                <div className="text-[11px] text-emerald-700 bg-emerald-50 px-3 py-1.5 rounded border border-emerald-200 animate-fade-in-smooth">
                   {lang === 'ID' ? 'Alamat berhasil disalin ke papan klip!' : 'Address copied to clipboard!'}
                 </div>
               )}

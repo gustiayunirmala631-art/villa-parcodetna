@@ -95,8 +95,8 @@ export const AboutSection: React.FC<AboutProps> = ({ lang }) => {
                   </h3>
                   <p className="text-xs text-stone-600 mt-0.5">
                     {lang === 'ID'
-                      ? 'Staf ramah siap membantu floating breakfast, penataan BBQ, hingga pemesanan wisata Merapi.'
-                      : 'Attentive team ready to curate floating breakfasts, BBQ nights, and custom city tours.'}
+                      ? 'Staf ramah siap membantu kebutuhan selama menginap, penataan BBQ, hingga rekomendasi wisata Merapi.'
+                      : 'Attentive team ready to assist with your stay needs, BBQ arrangements, and custom city tours.'}
                   </p>
                 </div>
               </div>

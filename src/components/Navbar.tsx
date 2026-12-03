@@ -17,8 +17,15 @@ export const Navbar: React.FC<NavbarProps> = ({ currency, setCurrency, lang, set
     const handleScroll = () => {
       setScrolled(window.scrollY > 40);
     };
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMobileMenuOpen(false);
+    };
     window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('keydown', handleKeyDown);
+    };
   }, []);
 
   const navLinks = [
@@ -154,7 +161,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currency, setCurrency, lang, set
 
       {/* Mobile Drawer */}
       {mobileMenuOpen && (
-        <div className="lg:hidden bg-stone-900 border-t border-stone-800 px-4 pt-4 pb-6 space-y-4">
+        <div className="lg:hidden bg-stone-900 border-t border-stone-800 px-4 pt-4 pb-6 space-y-4 animate-fade-in-smooth">
           <div className="flex items-center justify-between pb-3 border-b border-stone-800 text-xs">
             <span className="text-stone-400">{lang === 'ID' ? 'Pengaturan:' : 'Settings:'}</span>
             <div className="flex gap-2">
