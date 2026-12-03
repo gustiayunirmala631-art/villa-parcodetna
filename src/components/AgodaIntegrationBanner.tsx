@@ -10,7 +10,7 @@ export const AgodaIntegrationBanner: React.FC<AgodaProps> = ({ lang }) => {
   return (
     <section className="bg-stone-900 text-stone-100 py-12 border-y border-stone-800">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="bg-gradient-to-r from-stone-900 via-stone-850 to-stone-900 border border-[#E8D7BE]/30 rounded-2xl p-6 sm:p-10 shadow-xl relative overflow-hidden">
+        <div className="bg-gradient-to-r from-stone-900 via-stone-800/90 to-stone-900 border border-[#E8D7BE]/30 rounded-2xl p-6 sm:p-10 shadow-xl relative overflow-hidden">
           
           {/* Subtle decorative glow */}
           <div className="absolute -right-20 -top-20 w-80 h-80 bg-[#C2A374]/10 rounded-full blur-3xl pointer-events-none" />
@@ -25,7 +25,8 @@ export const AgodaIntegrationBanner: React.FC<AgodaProps> = ({ lang }) => {
                   Official Partner on Agoda
                 </span>
                 <span className="text-stone-400 text-xs font-mono">
-                  Rating: <strong className="text-emerald-400">{VILLA_INFO.agodaScore} / 10</strong> Luar Biasa (Exceptional)
+                  Rating: <strong className="text-emerald-400">{VILLA_INFO.agodaScore} / 10</strong>{' '}
+                  {lang === 'ID' ? 'Luar Biasa (Exceptional)' : 'Exceptional'}
                 </span>
               </div>
 
@@ -45,19 +46,19 @@ export const AgodaIntegrationBanner: React.FC<AgodaProps> = ({ lang }) => {
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2 text-xs">
                 <div className="flex items-center gap-2 text-stone-300">
                   <Zap className="w-4 h-4 text-[#E8D7BE] shrink-0" />
-                  <span>Konfirmasi Instan</span>
+                  <span>{lang === 'ID' ? 'Konfirmasi Instan' : 'Instant Confirmation'}</span>
                 </div>
                 <div className="flex items-center gap-2 text-stone-300">
                   <ShieldCheck className="w-4 h-4 text-[#E8D7BE] shrink-0" />
-                  <span>Jaminan Harga Resmi</span>
+                  <span>{lang === 'ID' ? 'Jaminan Harga Resmi' : 'Best Price Guarantee'}</span>
                 </div>
                 <div className="flex items-center gap-2 text-stone-300">
                   <CreditCard className="w-4 h-4 text-[#E8D7BE] shrink-0" />
-                  <span>Bayar Aman & Fleksibel</span>
+                  <span>{lang === 'ID' ? 'Bayar Aman & Fleksibel' : 'Secure Payment'}</span>
                 </div>
                 <div className="flex items-center gap-2 text-stone-300">
                   <Lock className="w-4 h-4 text-[#E8D7BE] shrink-0" />
-                  <span>100% Terverifikasi</span>
+                  <span>{lang === 'ID' ? '100% Terverifikasi' : '100% Verified'}</span>
                 </div>
               </div>
             </div>
@@ -75,17 +76,20 @@ export const AgodaIntegrationBanner: React.FC<AgodaProps> = ({ lang }) => {
                   rel="noopener noreferrer"
                   className="w-full py-3.5 px-6 rounded-lg bg-[#E8D7BE] hover:bg-[#F3E5CE] text-stone-950 font-bold text-xs tracking-wider uppercase transition-all shadow-md hover:shadow-lg flex items-center justify-center gap-2 text-center group"
                 >
-                  <span>Pesan Sekarang di Agoda</span>
+                  <span>{lang === 'ID' ? 'Pesan Sekarang di Agoda' : 'Book Now on Agoda'}</span>
                   <ExternalLink className="w-4 h-4 text-stone-900 group-hover:translate-x-0.5 transition-transform" />
                 </a>
 
                 <p className="text-[11px] text-stone-400 leading-tight">
-                  Tautan aman: <span className="font-mono text-stone-300 break-all text-[10px]">agoda.com/sh-app/R6UiFnKRiF2</span>
+                  {lang === 'ID' ? 'Tautan aman:' : 'Verified link:'}{' '}
+                  <span className="font-mono text-stone-300 break-all text-[10px]">agoda.com/sh-app/R6UiFnKRiF2</span>
                 </p>
                 
                 <div className="pt-2 border-t border-stone-800 flex items-center justify-center gap-1.5 text-[11px] text-emerald-400">
                   <CheckCircle2 className="w-3.5 h-3.5" />
-                  <span>Ketersediaan Kamar Terkoneksi Real-Time</span>
+                  <span>
+                    {lang === 'ID' ? 'Ketersediaan Kamar Terkoneksi Real-Time' : 'Real-Time Room Availability Synced'}
+                  </span>
                 </div>
               </div>
             </div>

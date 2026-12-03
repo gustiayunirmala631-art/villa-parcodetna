@@ -33,7 +33,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currency, setCurrency, lang, set
   return (
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled
+        scrolled || mobileMenuOpen
           ? 'bg-stone-900/95 backdrop-blur-md py-3 shadow-lg border-b border-stone-800/80 text-white'
           : 'bg-gradient-to-b from-stone-950/80 via-stone-950/40 to-transparent py-5 text-white'
       }`}
@@ -156,7 +156,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currency, setCurrency, lang, set
       {mobileMenuOpen && (
         <div className="lg:hidden bg-stone-900 border-t border-stone-800 px-4 pt-4 pb-6 space-y-4">
           <div className="flex items-center justify-between pb-3 border-b border-stone-800 text-xs">
-            <span className="text-stone-400">Pengaturan:</span>
+            <span className="text-stone-400">{lang === 'ID' ? 'Pengaturan:' : 'Settings:'}</span>
             <div className="flex gap-2">
               <button
                 onClick={() => setCurrency(currency === 'IDR' ? 'USD' : 'IDR')}
@@ -193,7 +193,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currency, setCurrency, lang, set
               rel="noopener noreferrer"
               className="w-full py-2.5 px-4 text-center text-xs tracking-wider uppercase font-semibold text-stone-900 bg-[#E8D7BE] rounded flex items-center justify-center gap-2"
             >
-              <span>Booking via Agoda (Official)</span>
+              <span>{lang === 'ID' ? 'Booking via Agoda (Resmi)' : 'Book via Agoda (Official)'}</span>
               <ExternalLink className="w-3.5 h-3.5" />
             </a>
             <a

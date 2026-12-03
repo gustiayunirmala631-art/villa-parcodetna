@@ -66,7 +66,7 @@ export default function App() {
       <Footer lang={lang} />
 
       {/* Floating WhatsApp Quick Concierge */}
-      <FloatingWhatsApp />
+      <FloatingWhatsApp lang={lang} />
     </div>
   );
 }

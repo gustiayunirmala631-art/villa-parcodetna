@@ -103,50 +103,104 @@ export const VILLA_SINGLE_UNIT: VillaUnit = {
 // Array compatibility
 export const VILLA_UNITS: VillaUnit[] = [VILLA_SINGLE_UNIT];
 
+// Format Date lokal ke YYYY-MM-DD tanpa pergeseran zona waktu UTC
+export function formatLocalDate(date: Date): string {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, '0');
+  const day = String(date.getDate()).padStart(2, '0');
+  return `${year}-${month}-${day}`;
+}
+
+// Ambil string tanggal lokal hari ini + offset hari
+export function getLocalDateOffset(offsetDays = 0): string {
+  const d = new Date();
+  d.setHours(0, 0, 0, 0);
+  d.setDate(d.getDate() + offsetDays);
+  return formatLocalDate(d);
+}
+
+// Parse string YYYY-MM-DD sebagai tanggal lokal (validasi ketat)
+export function parseLocalDate(dateStr: string): Date | null {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) return null;
+  const [y, m, d] = dateStr.split('-').map(Number);
+  const parsed = new Date(y, m - 1, d);
+  if (
+    Number.isNaN(parsed.getTime()) ||
+    parsed.getFullYear() !== y ||
+    parsed.getMonth() !== m - 1 ||
+    parsed.getDate() !== d
+  ) {
+    return null;
+  }
+  return parsed;
+}
+
+// Tambah jumlah hari ke string YYYY-MM-DD secara lokal
+export function addDaysToDateString(dateStr: string, days: number): string {
+  const base = parseLocalDate(dateStr) ?? new Date();
+  base.setHours(0, 0, 0, 0);
+  base.setDate(base.getDate() + days);
+  return formatLocalDate(base);
+}
+
+// Bangun deep link Agoda yang valid dengan parameter query '?' yang benar
+export function buildAgodaUrl(checkIn: string, checkOut: string, adults = 4): string {
+  try {
+    const url = new URL(VILLA_INFO.agodaUrl);
+    if (parseLocalDate(checkIn)) url.searchParams.set('checkIn', checkIn);
+    if (parseLocalDate(checkOut)) url.searchParams.set('checkOut', checkOut);
+    url.searchParams.set('adults', String(Math.min(8, Math.max(1, adults))));
+    url.searchParams.set('rooms', '1');
+    return url.toString();
+  } catch {
+    return VILLA_INFO.agodaUrl;
+  }
+}
+
 // Fungsi kalkulasi harga real-time berbasis tanggal & sinkronisasi Agoda
 export function calculateAgodaLivePrice(checkInStr: string, checkOutStr: string) {
-  try {
-    const d1 = new Date(checkInStr);
-    const d2 = new Date(checkOutStr);
-    const diffTime = d2.getTime() - d1.getTime();
-    const nights = Math.max(1, Math.ceil(diffTime / (1000 * 60 * 60 * 24)));
+  const fallback = {
+    nights: 1,
+    avgRatePerNightIdr: VILLA_INFO.baseRateIdr,
+    avgRatePerNightUsd: VILLA_INFO.baseRateUsd,
+    totalStayIdr: VILLA_INFO.baseRateIdr,
+    totalStayUsd: VILLA_INFO.baseRateUsd,
+    isWeekendStay: false,
+  };
 
-    // Cek apakah ada malam weekend (Jumat/Sabtu malam)
-    let totalRateIdr = 0;
-    let totalRateUsd = 0;
-    const cur = new Date(d1);
+  const d1 = parseLocalDate(checkInStr);
+  const d2 = parseLocalDate(checkOutStr);
+  if (!d1 || !d2) return fallback;
 
-    for (let i = 0; i < nights; i++) {
-      const dayOfWeek = cur.getDay(); // 5 = Jumat, 6 = Sabtu
-      const isWeekend = dayOfWeek === 5 || dayOfWeek === 6;
-      const multiplier = isWeekend ? VILLA_INFO.weekendMultiplier : 1.0;
+  const diffTime = d2.getTime() - d1.getTime();
+  const nights = Math.max(1, Math.round(diffTime / (1000 * 60 * 60 * 24)));
 
-      totalRateIdr += Math.round(VILLA_INFO.baseRateIdr * multiplier);
-      totalRateUsd += Math.round(VILLA_INFO.baseRateUsd * multiplier);
-      cur.setDate(cur.getDate() + 1);
-    }
+  // Cek apakah ada malam weekend (Jumat/Sabtu malam)
+  let totalRateIdr = 0;
+  let totalRateUsd = 0;
+  const cur = new Date(d1);
 
-    const avgRatePerNightIdr = Math.round(totalRateIdr / nights);
-    const avgRatePerNightUsd = Math.round(totalRateUsd / nights);
+  for (let i = 0; i < nights; i++) {
+    const dayOfWeek = cur.getDay(); // 5 = Jumat, 6 = Sabtu
+    const isWeekend = dayOfWeek === 5 || dayOfWeek === 6;
+    const multiplier = isWeekend ? VILLA_INFO.weekendMultiplier : 1.0;
 
-    return {
-      nights,
-      avgRatePerNightIdr,
-      avgRatePerNightUsd,
-      totalStayIdr: totalRateIdr,
-      totalStayUsd: totalRateUsd,
-      isWeekendStay: totalRateIdr > VILLA_INFO.baseRateIdr * nights,
-    };
-  } catch {
-    return {
-      nights: 1,
-      avgRatePerNightIdr: VILLA_INFO.baseRateIdr,
-      avgRatePerNightUsd: VILLA_INFO.baseRateUsd,
-      totalStayIdr: VILLA_INFO.baseRateIdr,
-      totalStayUsd: VILLA_INFO.baseRateUsd,
-      isWeekendStay: false,
-    };
+    totalRateIdr += Math.round(VILLA_INFO.baseRateIdr * multiplier);
+    totalRateUsd += Math.round(VILLA_INFO.baseRateUsd * multiplier);
+    cur.setDate(cur.getDate() + 1);
   }
+
+  const avgRatePerNightIdr = Math.round(totalRateIdr / nights);
+  const avgRatePerNightUsd = Math.round(totalRateUsd / nights);
+
+  return {
+    nights,
+    avgRatePerNightIdr,
+    avgRatePerNightUsd,
+    totalStayIdr: totalRateIdr,
+    totalStayUsd: totalRateUsd,
+    isWeekendStay: totalRateIdr > VILLA_INFO.baseRateIdr * nights,
+  };
 }
 
 export const GALLERY_ITEMS: GalleryItem[] = [

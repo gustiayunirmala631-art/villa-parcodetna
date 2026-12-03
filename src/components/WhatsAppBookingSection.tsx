@@ -1,6 +1,12 @@
 import React, { useState } from 'react';
-import { MessageCircle, Send, Calendar, Users, Home, CheckCircle2, PhoneCall, Sparkles } from 'lucide-react';
-import { VILLA_INFO, VILLA_SINGLE_UNIT, calculateAgodaLivePrice } from '../data/villaData';
+import { MessageCircle, Send, Calendar, Users, CheckCircle2, PhoneCall } from 'lucide-react';
+import {
+  VILLA_INFO,
+  VILLA_SINGLE_UNIT,
+  calculateAgodaLivePrice,
+  getLocalDateOffset,
+  addDaysToDateString,
+} from '../data/villaData';
 
 interface WhatsAppProps {
   lang: 'ID' | 'EN';
@@ -8,22 +14,44 @@ interface WhatsAppProps {
 }
 
 export const WhatsAppBookingSection: React.FC<WhatsAppProps> = ({ lang, currency }) => {
-  // Today + 2 days default
-  const today = new Date();
-  const defaultCheckIn = new Date(today.setDate(today.getDate() + 2)).toISOString().split('T')[0];
-  const defaultCheckOut = new Date(today.setDate(today.getDate() + 4)).toISOString().split('T')[0];
+  const todayStr = getLocalDateOffset(0);
+  const maxGuests = VILLA_SINGLE_UNIT.maxGuests;
 
   const [guestName, setGuestName] = useState('');
-  const [checkIn, setCheckIn] = useState(defaultCheckIn);
-  const [checkOut, setCheckOut] = useState(defaultCheckOut);
+  const [checkIn, setCheckIn] = useState(() => getLocalDateOffset(2));
+  const [checkOut, setCheckOut] = useState(() => getLocalDateOffset(5));
   const [adults, setAdults] = useState(4);
   const [children, setChildren] = useState(0);
   const [specialNotes, setSpecialNotes] = useState('');
 
+  const handleCheckInChange = (val: string) => {
+    if (!val) return;
+    const safeIn = val < todayStr ? todayStr : val;
+    setCheckIn(safeIn);
+    if (checkOut <= safeIn) {
+      setCheckOut(addDaysToDateString(safeIn, 1));
+    }
+  };
+
+  const handleCheckOutChange = (val: string) => {
+    if (!val) return;
+    const minOut = addDaysToDateString(checkIn, 1);
+    setCheckOut(val < minOut ? minOut : val);
+  };
+
+  const handleAdultsChange = (newAdults: number) => {
+    setAdults(newAdults);
+    if (newAdults + children > maxGuests) {
+      setChildren(Math.max(0, maxGuests - newAdults));
+    }
+  };
+
+  const maxAllowedChildren = Math.min(4, Math.max(0, maxGuests - adults));
+
   // Calculate nights and live price
   const livePrice = calculateAgodaLivePrice(checkIn, checkOut);
 
-  // Generate formatted WhatsApp message (tanpa permintaan tambahan)
+  // Generate formatted WhatsApp message
   const generateMessage = () => {
     const notesText = specialNotes.trim() ? `\n- Catatan: ${specialNotes.trim()}` : '';
 
@@ -31,7 +59,7 @@ export const WhatsAppBookingSection: React.FC<WhatsAppProps> = ({ lang, currency
       `- Nama Pemesan: ${guestName.trim() || 'Tamu Calon Menginap'}\n` +
       `- Check-in: ${checkIn}\n` +
       `- Check-out: ${checkOut} (${livePrice.nights} Malam)\n` +
-      `- Jumlah Tamu: ${adults} Dewasa${children > 0 ? `, ${children} Anak` : ''}\n` +
+      `- Jumlah Tamu: ${adults} Dewasa${children > 0 ? `, ${children} Anak` : ''} (Total ${adults + children} Orang)\n` +
       `- Estimasi Total (Sinkron Agoda): ${currency === 'IDR' ? `Rp ${livePrice.totalStayIdr.toLocaleString('id-ID')}` : `$${livePrice.totalStayUsd}`}` +
       notesText +
       `\n\nMohon konfirmasi ketersediaan unit dan panduan pembayarannya. Terima kasih!`;
@@ -76,29 +104,31 @@ export const WhatsAppBookingSection: React.FC<WhatsAppProps> = ({ lang, currency
               <div className="p-3.5 rounded-xl bg-stone-50 border border-stone-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <div>
                   <span className="text-[10px] uppercase tracking-wider text-[#A68352] font-bold block">
-                    Pilihan Unit Villa
+                    {lang === 'ID' ? 'Pilihan Unit Villa' : 'Selected Villa Unit'}
                   </span>
                   <div className="text-xs font-semibold text-stone-900 mt-0.5">
                     {VILLA_SINGLE_UNIT.name}
                   </div>
                   <div className="text-[11px] text-stone-500">
-                    Satu Villa Utuh · 3 Kamar Tidur · Kolam Renang Privat (Max 8 Tamu)
+                    {lang === 'ID'
+                      ? 'Satu Villa Utuh · 3 Kamar Tidur · Kolam Renang Privat (Max 8 Tamu)'
+                      : 'Entire Villa · 3 Bedrooms · Private Pool (Max 8 Guests)'}
                   </div>
                 </div>
                 <span className="self-start sm:self-auto text-[11px] font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded border border-emerald-200 shrink-0">
-                  100% Privat
+                  {lang === 'ID' ? '100% Privat' : '100% Private'}
                 </span>
               </div>
 
               {/* Guest Name */}
               <div>
                 <label className="block text-xs font-semibold text-stone-800 uppercase tracking-wider mb-1.5">
-                  Nama Lengkap Pemesan <span className="text-red-500">*</span>
+                  {lang === 'ID' ? 'Nama Lengkap Pemesan' : 'Guest Full Name'} <span className="text-red-500">*</span>
                 </label>
                 <input
                   type="text"
                   required
-                  placeholder="Contoh: Rina Rahmawati"
+                  placeholder={lang === 'ID' ? 'Contoh: Rina Rahmawati' : 'Example: John Doe'}
                   value={guestName}
                   onChange={(e) => setGuestName(e.target.value)}
                   className="w-full px-4 py-2.5 rounded-lg border border-stone-300 text-stone-900 text-sm focus:outline-none focus:ring-2 focus:ring-[#C2A374] focus:border-transparent"
@@ -109,83 +139,97 @@ export const WhatsAppBookingSection: React.FC<WhatsAppProps> = ({ lang, currency
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label className="block text-xs font-semibold text-stone-800 uppercase tracking-wider mb-1.5">
-                    Tanggal Check-in
+                    {lang === 'ID' ? 'Tanggal Check-in' : 'Check-in Date'}
                   </label>
                   <div className="flex items-center gap-2 px-3 py-2 rounded-lg border border-stone-300 bg-white">
                     <Calendar className="w-4 h-4 text-stone-500 shrink-0" />
                     <input
                       type="date"
                       value={checkIn}
-                      onChange={(e) => setCheckIn(e.target.value)}
-                      className="w-full text-sm text-stone-900 focus:outline-none bg-transparent"
+                      min={todayStr}
+                      onChange={(e) => handleCheckInChange(e.target.value)}
+                      className="w-full text-sm text-stone-900 focus:outline-none bg-transparent min-w-0"
                     />
                   </div>
                 </div>
 
                 <div>
                   <label className="block text-xs font-semibold text-stone-800 uppercase tracking-wider mb-1.5">
-                    Tanggal Check-out ({livePrice.nights} Malam)
+                    {lang === 'ID'
+                      ? `Tanggal Check-out (${livePrice.nights} Malam)`
+                      : `Check-out Date (${livePrice.nights} ${livePrice.nights > 1 ? 'Nights' : 'Night'})`}
                   </label>
                   <div className="flex items-center gap-2 px-3 py-2 rounded-lg border border-stone-300 bg-white">
                     <Calendar className="w-4 h-4 text-stone-500 shrink-0" />
                     <input
                       type="date"
-                      min={checkIn}
+                      min={addDaysToDateString(checkIn, 1)}
                       value={checkOut}
-                      onChange={(e) => setCheckOut(e.target.value)}
-                      className="w-full text-sm text-stone-900 focus:outline-none bg-transparent"
+                      onChange={(e) => handleCheckOutChange(e.target.value)}
+                      className="w-full text-sm text-stone-900 focus:outline-none bg-transparent min-w-0"
                     />
                   </div>
                 </div>
               </div>
 
               {/* Guests Count */}
-              <div className="grid grid-cols-2 gap-4">
-                <div>
-                  <label className="block text-xs font-semibold text-stone-800 uppercase tracking-wider mb-1.5">
-                    Dewasa (Adults)
-                  </label>
-                  <div className="flex items-center gap-2 px-3 py-2 rounded-lg border border-stone-300 bg-white">
-                    <Users className="w-4 h-4 text-stone-500 shrink-0" />
-                    <select
-                      value={adults}
-                      onChange={(e) => setAdults(Number(e.target.value))}
-                      className="w-full text-sm text-stone-900 focus:outline-none bg-transparent"
-                    >
-                      {[1, 2, 3, 4, 5, 6, 7, 8].map((num) => (
-                        <option key={num} value={num}>{num} Orang</option>
-                      ))}
-                    </select>
+              <div className="space-y-1.5">
+                <div className="grid grid-cols-2 gap-4">
+                  <div>
+                    <label className="block text-xs font-semibold text-stone-800 uppercase tracking-wider mb-1.5">
+                      {lang === 'ID' ? 'Dewasa (Adults)' : 'Adults'}
+                    </label>
+                    <div className="flex items-center gap-2 px-3 py-2 rounded-lg border border-stone-300 bg-white">
+                      <Users className="w-4 h-4 text-stone-500 shrink-0" />
+                      <select
+                        value={adults}
+                        onChange={(e) => handleAdultsChange(Number(e.target.value))}
+                        className="w-full text-sm text-stone-900 focus:outline-none bg-transparent"
+                      >
+                        {[1, 2, 3, 4, 5, 6, 7, 8].map((num) => (
+                          <option key={num} value={num}>
+                            {lang === 'ID' ? `${num} Orang` : `${num} ${num > 1 ? 'Adults' : 'Adult'}`}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
                   </div>
-                </div>
 
-                <div>
-                  <label className="block text-xs font-semibold text-stone-800 uppercase tracking-wider mb-1.5">
-                    Anak-anak (Children)
-                  </label>
-                  <div className="flex items-center gap-2 px-3 py-2 rounded-lg border border-stone-300 bg-white">
-                    <Users className="w-4 h-4 text-stone-500 shrink-0" />
-                    <select
-                      value={children}
-                      onChange={(e) => setChildren(Number(e.target.value))}
-                      className="w-full text-sm text-stone-900 focus:outline-none bg-transparent"
-                    >
-                      {[0, 1, 2, 3, 4].map((num) => (
-                        <option key={num} value={num}>{num} Anak</option>
-                      ))}
-                    </select>
+                  <div>
+                    <label className="block text-xs font-semibold text-stone-800 uppercase tracking-wider mb-1.5">
+                      {lang === 'ID' ? 'Anak-anak (Children)' : 'Children'}
+                    </label>
+                    <div className="flex items-center gap-2 px-3 py-2 rounded-lg border border-stone-300 bg-white">
+                      <Users className="w-4 h-4 text-stone-500 shrink-0" />
+                      <select
+                        value={children}
+                        onChange={(e) => setChildren(Number(e.target.value))}
+                        className="w-full text-sm text-stone-900 focus:outline-none bg-transparent"
+                      >
+                        {Array.from({ length: maxAllowedChildren + 1 }, (_, i) => i).map((num) => (
+                          <option key={num} value={num}>
+                            {lang === 'ID' ? `${num} Anak` : `${num} ${num === 1 ? 'Child' : 'Children'}`}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
                   </div>
                 </div>
+                <p className="text-[11px] text-stone-500">
+                  {lang === 'ID'
+                    ? `Total tamu: ${adults + children} dari kapasitas maksimal ${maxGuests} tamu.`
+                    : `Total guests: ${adults + children} of maximum ${maxGuests} guests capacity.`}
+                </p>
               </div>
 
               {/* Special Notes / Catatan Tambahan (Optional) */}
               <div>
                 <label className="block text-xs font-semibold text-stone-800 uppercase tracking-wider mb-1.5">
-                  Catatan Tambahan (Opsional)
+                  {lang === 'ID' ? 'Catatan Tambahan (Opsional)' : 'Additional Notes (Optional)'}
                 </label>
                 <textarea
                   rows={2}
-                  placeholder="Misal: Perkiraan waktu tiba pukul 15:00 WIB..."
+                  placeholder={lang === 'ID' ? 'Misal: Perkiraan waktu tiba pukul 15:00 WIB...' : 'E.g., Estimated arrival at 3:00 PM...'}
                   value={specialNotes}
                   onChange={(e) => setSpecialNotes(e.target.value)}
                   className="w-full px-4 py-2.5 rounded-lg border border-stone-300 text-stone-900 text-sm focus:outline-none focus:ring-2 focus:ring-[#C2A374] focus:border-transparent resize-none"
@@ -198,7 +242,10 @@ export const WhatsAppBookingSection: React.FC<WhatsAppProps> = ({ lang, currency
                 className="w-full py-3.5 sm:py-4 px-4 sm:px-6 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white font-semibold text-xs tracking-wider uppercase transition-all shadow-md hover:shadow-lg flex items-center justify-center gap-2"
               >
                 <MessageCircle className="w-5 h-5 shrink-0" />
-                <span className="truncate">Kirim Reservasi ke WhatsApp <span className="hidden sm:inline">({VILLA_INFO.phoneDisplay})</span></span>
+                <span className="truncate">
+                  {lang === 'ID' ? 'Kirim Reservasi ke WhatsApp' : 'Send Reservation via WhatsApp'}{' '}
+                  <span className="hidden sm:inline">({VILLA_INFO.phoneDisplay})</span>
+                </span>
                 <Send className="w-4 h-4 ml-1 shrink-0" />
               </button>
 
@@ -214,7 +261,7 @@ export const WhatsAppBookingSection: React.FC<WhatsAppProps> = ({ lang, currency
                 <div className="flex items-center gap-2">
                   <div className="w-3 h-3 rounded-full bg-emerald-400 animate-pulse" />
                   <span className="text-xs font-semibold uppercase tracking-wider text-emerald-200">
-                    Pratinjau Format Pesan WhatsApp
+                    {lang === 'ID' ? 'Pratinjau Format Pesan WhatsApp' : 'WhatsApp Message Preview'}
                   </span>
                 </div>
                 <span className="text-[11px] font-mono text-emerald-400">
@@ -229,18 +276,24 @@ export const WhatsAppBookingSection: React.FC<WhatsAppProps> = ({ lang, currency
 
               <div className="pt-2 text-[11px] text-emerald-300 flex items-center gap-1.5">
                 <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
-                <span>Format pesan di atas akan langsung terbuka di WhatsApp Anda.</span>
+                <span>
+                  {lang === 'ID'
+                    ? 'Format pesan di atas akan langsung terbuka di WhatsApp Anda.'
+                    : 'The message above will open directly in your WhatsApp app.'}
+                </span>
               </div>
             </div>
 
             {/* Quick Call / Chat Card */}
             <div className="bg-white rounded-2xl border border-stone-200/90 p-6 shadow-sm space-y-4">
               <span className="text-[11px] uppercase tracking-wider text-[#A68352] font-semibold block">
-                Pertanyaan Cepat Tanpa Form
+                {lang === 'ID' ? 'Pertanyaan Cepat Tanpa Form' : 'Quick Inquiry Without Form'}
               </span>
               
               <p className="text-xs text-stone-600 font-light leading-relaxed">
-                Ingin langsung bertanya tentang promosi khusus bulan ini atau reservasi menit-terakhir (last-minute booking)? Tim kami siap membalas pesan Anda.
+                {lang === 'ID'
+                  ? 'Ingin langsung bertanya tentang promosi khusus bulan ini atau reservasi menit-terakhir (last-minute booking)? Tim kami siap membalas pesan Anda.'
+                  : 'Want to ask about this month’s special promos or last-minute availability? Our team is ready to assist you promptly.'}
               </p>
 
               <div className="flex flex-col sm:flex-row gap-3 pt-1">
@@ -253,7 +306,7 @@ export const WhatsAppBookingSection: React.FC<WhatsAppProps> = ({ lang, currency
                   className="flex-1 py-3 px-4 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs font-semibold tracking-wider uppercase text-center flex items-center justify-center gap-2 transition-colors"
                 >
                   <MessageCircle className="w-4 h-4 text-emerald-700" />
-                  <span>Chat Langsung WA</span>
+                  <span>{lang === 'ID' ? 'Chat Langsung WA' : 'Direct WA Chat'}</span>
                 </a>
 
                 <a
@@ -261,7 +314,7 @@ export const WhatsAppBookingSection: React.FC<WhatsAppProps> = ({ lang, currency
                   className="py-3 px-4 rounded-lg bg-stone-100 hover:bg-stone-200 text-stone-800 border border-stone-200 text-xs font-semibold tracking-wider uppercase text-center flex items-center justify-center gap-2 transition-colors"
                 >
                   <PhoneCall className="w-4 h-4 text-stone-700" />
-                  <span>Telepon</span>
+                  <span>{lang === 'ID' ? 'Telepon' : 'Call'}</span>
                 </a>
               </div>
             </div>

@@ -111,7 +111,7 @@ export const PhotoGallery: React.FC<GalleryProps> = ({ lang }) => {
                 </p>
                 <div className="mt-2 sm:mt-3 flex items-center gap-1 text-[11px] text-[#E8D7BE]">
                   <Maximize2 className="w-3.5 h-3.5" />
-                  <span>Perbesar Foto</span>
+                  <span>{lang === 'ID' ? 'Perbesar Foto' : 'Enlarge Photo'}</span>
                 </div>
               </div>
             </div>
@@ -128,7 +128,10 @@ export const PhotoGallery: React.FC<GalleryProps> = ({ lang }) => {
           <div className="flex items-center justify-between text-white border-b border-stone-800 pb-3 max-w-6xl mx-auto w-full">
             <div>
               <span className="text-[10px] uppercase tracking-widest text-[#E8D7BE] block">
-                {currentLightboxItem.categoryLabel} · Foto {lightboxIndex + 1} dari {filteredItems.length}
+                {currentLightboxItem.categoryLabel} ·{' '}
+                {lang === 'ID'
+                  ? `Foto ${lightboxIndex + 1} dari ${filteredItems.length}`
+                  : `Photo ${lightboxIndex + 1} of ${filteredItems.length}`}
               </span>
               <h3 className="text-base sm:text-xl font-serif-luxury text-white truncate max-w-xs sm:max-w-md">
                 {currentLightboxItem.title}
@@ -137,7 +140,7 @@ export const PhotoGallery: React.FC<GalleryProps> = ({ lang }) => {
             <button
               onClick={() => setLightboxIndex(null)}
               className="p-2 rounded-full bg-stone-800 hover:bg-stone-700 text-stone-300 hover:text-white transition-colors"
-              aria-label="Tutup Galeri"
+              aria-label={lang === 'ID' ? 'Tutup Galeri' : 'Close Gallery'}
             >
               <X className="w-5 h-5 sm:w-6 sm:h-6" />
             </button>
@@ -153,7 +156,7 @@ export const PhotoGallery: React.FC<GalleryProps> = ({ lang }) => {
                 )
               }
               className="absolute left-1 sm:left-4 z-10 p-2 sm:p-3 rounded-full bg-stone-900/80 hover:bg-stone-800 text-white border border-stone-700/60 transition-colors shadow-lg"
-              aria-label="Foto Sebelumnya"
+              aria-label={lang === 'ID' ? 'Foto Sebelumnya' : 'Previous Photo'}
             >
               <ChevronLeft className="w-5 h-5 sm:w-6 sm:h-6" />
             </button>
@@ -175,7 +178,7 @@ export const PhotoGallery: React.FC<GalleryProps> = ({ lang }) => {
                 )
               }
               className="absolute right-1 sm:right-4 z-10 p-2 sm:p-3 rounded-full bg-stone-900/80 hover:bg-stone-800 text-white border border-stone-700/60 transition-colors shadow-lg"
-              aria-label="Foto Berikutnya"
+              aria-label={lang === 'ID' ? 'Foto Berikutnya' : 'Next Photo'}
             >
               <ChevronRight className="w-5 h-5 sm:w-6 sm:h-6" />
             </button>
@@ -185,7 +188,7 @@ export const PhotoGallery: React.FC<GalleryProps> = ({ lang }) => {
           <div className="max-w-2xl mx-auto text-center text-xs sm:text-sm text-stone-300 font-light border-t border-stone-800/80 pt-2 sm:pt-3">
             <p className="line-clamp-2 sm:line-clamp-none">{currentLightboxItem.caption}</p>
             <div className="mt-1 text-[10px] text-stone-500">
-              Ketuk panah untuk navigasi foto
+              {lang === 'ID' ? 'Ketuk panah untuk navigasi foto' : 'Tap arrows to navigate photos'}
             </div>
           </div>
 

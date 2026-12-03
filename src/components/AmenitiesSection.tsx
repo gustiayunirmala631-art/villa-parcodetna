@@ -1,5 +1,5 @@
 import React from 'react';
-import { Waves, CalendarCheck, Utensils, Wifi, UserCheck, Flame, Compass, Car, Sparkles } from 'lucide-react';
+import { Waves, CalendarCheck, Utensils, Wifi, UserCheck, Flame, Compass, Car, Sparkles, BedDouble, Tv } from 'lucide-react';
 import { VILLA_AMENITIES } from '../data/villaData';
 
 interface AmenitiesProps {
@@ -13,6 +13,8 @@ export const AmenitiesSection: React.FC<AmenitiesProps> = ({ lang }) => {
         return <Waves className="w-6 h-6 text-[#A68352]" />;
       case 'CalendarCheck':
         return <CalendarCheck className="w-6 h-6 text-[#A68352]" />;
+      case 'BedDouble':
+        return <BedDouble className="w-6 h-6 text-[#A68352]" />;
       case 'Utensils':
         return <Utensils className="w-6 h-6 text-[#A68352]" />;
       case 'Wifi':
@@ -21,6 +23,8 @@ export const AmenitiesSection: React.FC<AmenitiesProps> = ({ lang }) => {
         return <UserCheck className="w-6 h-6 text-[#A68352]" />;
       case 'Flame':
         return <Flame className="w-6 h-6 text-[#A68352]" />;
+      case 'Tv':
+        return <Tv className="w-6 h-6 text-[#A68352]" />;
       case 'Compass':
         return <Compass className="w-6 h-6 text-[#A68352]" />;
       case 'Car':
@@ -81,17 +85,21 @@ export const AmenitiesSection: React.FC<AmenitiesProps> = ({ lang }) => {
               Signature Experience
             </span>
             <h3 className="text-xl sm:text-2xl font-serif-luxury">
-              Ingin Menikmati Sarapan Terapung (Floating Breakfast)?
+              {lang === 'ID'
+                ? 'Ingin Menikmati Sarapan Terapung (Floating Breakfast)?'
+                : 'Looking for a Signature Floating Breakfast?'}
             </h3>
             <p className="text-xs sm:text-sm text-stone-300 font-light max-w-xl">
-              Abadikan momen istimewa Anda di kolam renang dengan baki terapung eksklusif berisi hidangan lezat dan minuman segar. Cukup konfirmasikan ke WhatsApp tim kami saat reservasi.
+              {lang === 'ID'
+                ? 'Abadikan momen istimewa Anda di kolam renang dengan baki terapung eksklusif berisi hidangan lezat dan minuman segar. Cukup konfirmasikan ke WhatsApp tim kami saat reservasi.'
+                : 'Capture memorable poolside mornings with our curated floating breakfast tray and fresh beverages. Simply confirm with our team via WhatsApp when booking.'}
             </p>
           </div>
           <a
             href="#reservation"
             className="px-6 py-3 rounded-lg bg-[#E8D7BE] hover:bg-[#F3E5CE] text-stone-950 font-semibold text-xs tracking-wider uppercase transition-colors shrink-0 whitespace-nowrap shadow-sm"
           >
-            Pesan Pengalaman Ini
+            {lang === 'ID' ? 'Pesan Pengalaman Ini' : 'Request This Experience'}
           </a>
         </div>
 

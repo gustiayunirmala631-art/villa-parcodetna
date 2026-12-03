@@ -1,5 +1,5 @@
-import React from 'react';
-import { ExternalLink, MessageCircle, MapPin, Mail, Instagram, ShieldCheck } from 'lucide-react';
+import React, { useState } from 'react';
+import { ExternalLink, MessageCircle, MapPin, Mail, Instagram, ShieldCheck, X } from 'lucide-react';
 import { VILLA_INFO } from '../data/villaData';
 
 interface FooterProps {
@@ -7,6 +7,8 @@ interface FooterProps {
 }
 
 export const Footer: React.FC<FooterProps> = ({ lang }) => {
+  const [legalModal, setLegalModal] = useState<'privacy' | 'terms' | null>(null);
+
   return (
     <footer className="bg-stone-950 text-stone-300 pt-16 pb-12 border-t border-stone-800">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -53,23 +55,23 @@ export const Footer: React.FC<FooterProps> = ({ lang }) => {
           {/* Nav Links */}
           <div className="lg:col-span-3 space-y-3">
             <h4 className="text-xs uppercase tracking-widest text-[#E8D7BE] font-semibold">
-              Navigasi Cepat
+              {lang === 'ID' ? 'Navigasi Cepat' : 'Quick Links'}
             </h4>
             <ul className="space-y-2 text-xs font-light text-stone-400">
-              <li><a href="#hero" className="hover:text-white transition-colors">Beranda</a></li>
-              <li><a href="#about" className="hover:text-white transition-colors">Tentang Villa Parcodetna</a></li>
-              <li><a href="#villas" className="hover:text-white transition-colors">Pilihan Villa & Suite</a></li>
-              <li><a href="#gallery" className="hover:text-white transition-colors">Galeri Foto Eksklusif</a></li>
-              <li><a href="#amenities" className="hover:text-white transition-colors">Fasilitas & Layanan Butler</a></li>
-              <li><a href="#location" className="hover:text-white transition-colors">Peta Google & Akses Wisata</a></li>
-              <li><a href="#reservation" className="hover:text-white transition-colors">Formulir Booking WhatsApp</a></li>
+              <li><a href="#hero" className="hover:text-white transition-colors">{lang === 'ID' ? 'Beranda' : 'Home'}</a></li>
+              <li><a href="#about" className="hover:text-white transition-colors">{lang === 'ID' ? 'Tentang Villa Parcodetna' : 'About Villa Parcodetna'}</a></li>
+              <li><a href="#villas" className="hover:text-white transition-colors">{lang === 'ID' ? 'Pilihan Villa & Suite' : 'The Private Villa'}</a></li>
+              <li><a href="#gallery" className="hover:text-white transition-colors">{lang === 'ID' ? 'Galeri Foto Eksklusif' : 'Exclusive Photo Gallery'}</a></li>
+              <li><a href="#amenities" className="hover:text-white transition-colors">{lang === 'ID' ? 'Fasilitas & Layanan Butler' : 'Amenities & Butler'}</a></li>
+              <li><a href="#location" className="hover:text-white transition-colors">{lang === 'ID' ? 'Peta Google & Akses Wisata' : 'Google Maps & Nearby'}</a></li>
+              <li><a href="#reservation" className="hover:text-white transition-colors">{lang === 'ID' ? 'Formulir Booking WhatsApp' : 'WhatsApp Booking Form'}</a></li>
             </ul>
           </div>
 
           {/* Contact & Agoda Direct */}
           <div className="lg:col-span-4 space-y-3">
             <h4 className="text-xs uppercase tracking-widest text-[#E8D7BE] font-semibold">
-              Hubungi Kami & Pemesanan
+              {lang === 'ID' ? 'Hubungi Kami & Pemesanan' : 'Contact & Reservations'}
             </h4>
             <div className="space-y-2.5 text-xs text-stone-400 font-light">
               <div className="flex items-start gap-2">
@@ -97,7 +99,7 @@ export const Footer: React.FC<FooterProps> = ({ lang }) => {
                 rel="noopener noreferrer"
                 className="w-full py-2.5 px-4 rounded-lg bg-[#E8D7BE] hover:bg-[#F3E5CE] text-stone-950 font-semibold text-xs tracking-wider uppercase transition-colors flex items-center justify-center gap-2 text-center"
               >
-                <span>Halaman Pemesanan Agoda</span>
+                <span>{lang === 'ID' ? 'Halaman Pemesanan Agoda' : 'Official Agoda Page'}</span>
                 <ExternalLink className="w-3.5 h-3.5" />
               </a>
             </div>
@@ -106,14 +108,27 @@ export const Footer: React.FC<FooterProps> = ({ lang }) => {
         </div>
 
         {/* Quiet Bottom Copyright */}
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between text-[11px] text-stone-500 gap-3">
+        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between text-[11px] text-stone-500 gap-3 text-center sm:text-left">
           <div>
-            © {new Date().getFullYear()} Villa Parcodetna Yogyakarta. Seluruh hak cipta dilindungi undang-undang.
+            © {new Date().getFullYear()} Villa Parcodetna Yogyakarta.{' '}
+            {lang === 'ID' ? 'Seluruh hak cipta dilindungi undang-undang.' : 'All rights reserved.'}
           </div>
-          <div className="flex items-center gap-4">
-            <a href="#privacy" className="hover:text-stone-300 transition-colors">Privasi Tamu</a>
+          <div className="flex flex-wrap items-center justify-center gap-4">
+            <button
+              type="button"
+              onClick={() => setLegalModal('privacy')}
+              className="hover:text-stone-300 transition-colors"
+            >
+              {lang === 'ID' ? 'Privasi Tamu' : 'Guest Privacy'}
+            </button>
             <span>·</span>
-            <a href="#terms" className="hover:text-stone-300 transition-colors">Syarat & Ketentuan</a>
+            <button
+              type="button"
+              onClick={() => setLegalModal('terms')}
+              className="hover:text-stone-300 transition-colors"
+            >
+              {lang === 'ID' ? 'Syarat & Ketentuan' : 'Terms & Conditions'}
+            </button>
             <span>·</span>
             <a href={VILLA_INFO.agodaUrl} target="_blank" rel="noopener noreferrer" className="hover:text-stone-300 transition-colors">
               Agoda Partner Page
@@ -122,6 +137,83 @@ export const Footer: React.FC<FooterProps> = ({ lang }) => {
         </div>
 
       </div>
+
+      {/* Privacy & Terms Modal */}
+      {legalModal && (
+        <div
+          className="fixed inset-0 z-50 bg-stone-950/80 backdrop-blur-sm flex items-center justify-center p-4"
+          onClick={() => setLegalModal(null)}
+        >
+          <div
+            className="bg-stone-900 border border-stone-700 rounded-2xl max-w-lg w-full p-6 text-stone-200 shadow-2xl space-y-4"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between border-b border-stone-800 pb-3">
+              <h3 className="text-lg font-serif-luxury text-white">
+                {legalModal === 'privacy'
+                  ? (lang === 'ID' ? 'Kebijakan Privasi Tamu' : 'Guest Privacy Policy')
+                  : (lang === 'ID' ? 'Syarat & Ketentuan Menginap' : 'Stay Terms & Conditions')}
+              </h3>
+              <button
+                type="button"
+                onClick={() => setLegalModal(null)}
+                className="p-1.5 rounded-full hover:bg-stone-800 text-stone-400 hover:text-white transition-colors"
+                aria-label="Tutup"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            {legalModal === 'privacy' ? (
+              <div className="text-xs sm:text-sm text-stone-300 space-y-2.5 leading-relaxed font-light">
+                <p>
+                  {lang === 'ID'
+                    ? 'Villa Parcodetna Yogyakarta menghargai dan menjaga kerahasiaan data pribadi seluruh tamu. Data pemesanan yang dikirim melalui formulir WhatsApp hanya digunakan untuk konfirmasi ketersediaan dan persiapan masa inap Anda.'
+                    : 'Villa Parcodetna Yogyakarta respects and protects the privacy of every guest. Reservation details sent via WhatsApp are used solely for availability confirmation and preparing your stay.'}
+                </p>
+                <p>
+                  {lang === 'ID'
+                    ? 'Seluruh area villa termasuk kolam renang bersifat 100% privat dan hanya diakses oleh rombongan Anda selama periode menginap.'
+                    : 'The entire villa grounds including the swimming pool are 100% private and exclusively accessible to your party during your stay.'}
+                </p>
+              </div>
+            ) : (
+              <ul className="text-xs sm:text-sm text-stone-300 space-y-2 leading-relaxed font-light list-disc pl-5">
+                <li>
+                  {lang === 'ID'
+                    ? `Waktu Check-in mulai pukul ${VILLA_INFO.checkInTime} dan Check-out maksimal pukul ${VILLA_INFO.checkOutTime}.`
+                    : `Standard Check-in starts at ${VILLA_INFO.checkInTime} and Check-out is by ${VILLA_INFO.checkOutTime}.`}
+                </li>
+                <li>
+                  {lang === 'ID'
+                    ? 'Kapasitas maksimal villa adalah 8 orang tamu untuk menjaga kenyamanan bersama.'
+                    : 'Maximum villa occupancy is 8 guests for everyone’s comfort.'}
+                </li>
+                <li>
+                  {lang === 'ID'
+                    ? 'Pemesanan resmi dapat dilakukan melalui tautan resmi Agoda atau konfirmasi langsung melalui WhatsApp admin.'
+                    : 'Official reservations may be made through our verified Agoda listing or confirmed directly via official WhatsApp.'}
+                </li>
+                <li>
+                  {lang === 'ID'
+                    ? 'Mohon menjaga ketenangan lingkungan setelah pukul 22:00 WIB dan menjaga kebersihan fasilitas villa.'
+                    : 'Please observe quiet neighborhood hours after 10:00 PM and care for the villa facilities.'}
+                </li>
+              </ul>
+            )}
+
+            <div className="pt-2 flex justify-end">
+              <button
+                type="button"
+                onClick={() => setLegalModal(null)}
+                className="px-4 py-2 rounded-lg bg-[#E8D7BE] hover:bg-[#F3E5CE] text-stone-950 font-semibold text-xs uppercase tracking-wider transition-colors"
+              >
+                {lang === 'ID' ? 'Tutup' : 'Close'}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </footer>
   );
 };

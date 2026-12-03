@@ -28,7 +28,10 @@ export const GuestReviews: React.FC<ReviewsProps> = ({ lang }) => {
             </div>
             <span className="font-semibold text-stone-900">{VILLA_INFO.rating} / 5.0</span>
             <span>·</span>
-            <span>{VILLA_INFO.totalReviews}+ Ulasan Terverifikasi Agoda & Google</span>
+            <span>
+              {VILLA_INFO.totalReviews}+{' '}
+              {lang === 'ID' ? 'Ulasan Terverifikasi Agoda & Google' : 'Verified Agoda & Google Reviews'}
+            </span>
           </div>
         </div>
 

@@ -42,7 +42,9 @@ export const AboutSection: React.FC<AboutProps> = ({ lang }) => {
                 <MapPin className="w-3.5 h-3.5 shrink-0" />
                 <span className="font-semibold tracking-wider uppercase text-[10px] sm:text-[11px]">Sleman, Yogyakarta</span>
               </div>
-              <p className="text-stone-300 text-[10px] sm:text-[11px] mt-0.5">Suasana Sejuk Dekat Lereng Merapi</p>
+              <p className="text-stone-300 text-[10px] sm:text-[11px] mt-0.5">
+                {lang === 'ID' ? 'Suasana Sejuk Dekat Lereng Merapi' : 'Cool Breeze Near Mount Merapi'}
+              </p>
             </div>
           </div>
 
@@ -125,7 +127,9 @@ export const AboutSection: React.FC<AboutProps> = ({ lang }) => {
               </a>
               <div className="flex items-center gap-2 text-stone-600 text-xs">
                 <HeartHandshake className="w-4 h-4 text-[#A68352] shrink-0" />
-                <span>Pelayanan Penuh Kehangatan Khas Jogja</span>
+                <span>
+                  {lang === 'ID' ? 'Pelayanan Penuh Kehangatan Khas Jogja' : 'Warm Javanese Hospitality'}
+                </span>
               </div>
             </div>
 

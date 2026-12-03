@@ -68,7 +68,7 @@ export const GoogleMapsSection: React.FC<MapsProps> = ({ lang }) => {
             <div className="mt-3 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 p-1 sm:p-2 text-xs">
               <span className="text-stone-500 flex items-center gap-1 text-[11px] sm:text-xs">
                 <Sparkles className="w-3.5 h-3.5 text-[#A68352] shrink-0" />
-                Peta interaktif dapat digeser & dizoom
+                {lang === 'ID' ? 'Peta interaktif dapat digeser & dizoom' : 'Interactive map can be panned & zoomed'}
               </span>
 
               <a
@@ -78,7 +78,7 @@ export const GoogleMapsSection: React.FC<MapsProps> = ({ lang }) => {
                 className="w-full sm:w-auto py-2.5 px-4 rounded-lg bg-stone-900 text-white hover:bg-stone-800 text-xs font-medium flex items-center justify-center gap-1.5 transition-colors shadow-sm"
               >
                 <Navigation className="w-3.5 h-3.5 text-[#E8D7BE]" />
-                <span>Buka Petunjuk Arah Google Maps</span>
+                <span>{lang === 'ID' ? 'Buka Petunjuk Arah Google Maps' : 'Open Directions in Google Maps'}</span>
                 <ExternalLink className="w-3 h-3 text-stone-400" />
               </a>
             </div>
@@ -92,7 +92,7 @@ export const GoogleMapsSection: React.FC<MapsProps> = ({ lang }) => {
               <div className="flex items-start justify-between gap-4">
                 <div>
                   <span className="text-[11px] uppercase tracking-wider text-[#A68352] font-semibold block">
-                    Alamat Lengkap
+                    {lang === 'ID' ? 'Alamat Lengkap' : 'Full Address'}
                   </span>
                   <h3 className="text-lg font-serif-luxury text-stone-950 mt-1">
                     Villa Parcodetna
@@ -104,7 +104,7 @@ export const GoogleMapsSection: React.FC<MapsProps> = ({ lang }) => {
                 <button
                   onClick={handleCopyAddress}
                   className="p-2.5 rounded-lg border border-stone-200 hover:bg-stone-50 text-stone-700 transition-colors shrink-0"
-                  title="Salin Alamat"
+                  title={lang === 'ID' ? 'Salin Alamat' : 'Copy Address'}
                 >
                   {copied ? (
                     <Check className="w-4 h-4 text-emerald-600" />
@@ -116,7 +116,7 @@ export const GoogleMapsSection: React.FC<MapsProps> = ({ lang }) => {
 
               {copied && (
                 <div className="text-[11px] text-emerald-700 bg-emerald-50 px-3 py-1.5 rounded border border-emerald-200 animate-in fade-in">
-                  Alamat berhasil disalin ke papan klip!
+                  {lang === 'ID' ? 'Alamat berhasil disalin ke papan klip!' : 'Address copied to clipboard!'}
                 </div>
               )}
 
@@ -130,9 +130,9 @@ export const GoogleMapsSection: React.FC<MapsProps> = ({ lang }) => {
             <div className="bg-white rounded-2xl border border-stone-200/90 p-6 shadow-sm space-y-3.5">
               <div className="flex items-center justify-between border-b border-stone-100 pb-3">
                 <span className="text-xs font-semibold text-stone-900 uppercase tracking-wider">
-                  Destinasi Terdekat di Jogja
+                  {lang === 'ID' ? 'Destinasi Terdekat di Jogja' : 'Nearby Landmarks in Jogja'}
                 </span>
-                <span className="text-[11px] text-stone-500">Waktu Tempuh Kendaraan</span>
+                <span className="text-[11px] text-stone-500">{lang === 'ID' ? 'Waktu Tempuh' : 'Drive Time'}</span>
               </div>
 
               <div className="space-y-3">
@@ -154,7 +154,9 @@ export const GoogleMapsSection: React.FC<MapsProps> = ({ lang }) => {
               </div>
 
               <div className="pt-3 border-t border-stone-100 text-[11px] text-stone-500 font-light">
-                *Tersedia fasilitas antar-jemput mobil bandara / stasiun atas permintaan khusus.
+                {lang === 'ID'
+                  ? '*Tersedia fasilitas antar-jemput mobil bandara / stasiun atas permintaan khusus.'
+                  : '*Private airport & train station transfers available upon request.'}
               </div>
             </div>
 

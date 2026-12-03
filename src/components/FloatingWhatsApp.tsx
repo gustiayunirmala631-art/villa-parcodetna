@@ -1,8 +1,12 @@
 import React, { useState } from 'react';
-import { MessageCircle, X, Send, ExternalLink, Sparkles } from 'lucide-react';
+import { MessageCircle, X, Send, ExternalLink } from 'lucide-react';
 import { VILLA_INFO } from '../data/villaData';
 
-export const FloatingWhatsApp: React.FC = () => {
+interface FloatingWhatsAppProps {
+  lang?: 'ID' | 'EN';
+}
+
+export const FloatingWhatsApp: React.FC<FloatingWhatsAppProps> = ({ lang = 'ID' }) => {
   const [isOpen, setIsOpen] = useState(false);
   const [customMsg, setCustomMsg] = useState('');
 
@@ -60,17 +64,19 @@ export const FloatingWhatsApp: React.FC = () => {
             {/* Villa greeting bubble */}
             <div className="bg-white p-3.5 rounded-xl rounded-tl-none border border-stone-200 text-xs text-stone-800 leading-relaxed shadow-xs">
               <p className="font-medium text-stone-900 mb-1">
-                Halo! Selamat datang di Villa Parcodetna Jogja 🌿
+                {lang === 'ID' ? 'Halo! Selamat datang di Villa Parcodetna Jogja 🌿' : 'Hello! Welcome to Villa Parcodetna Jogja 🌿'}
               </p>
               <p className="text-stone-600">
-                Ada yang bisa kami bantu? Anda dapat menanyakan ketersediaan kamar, meminta rekomendasi unit villa, atau memesan via Agoda.
+                {lang === 'ID'
+                  ? 'Ada yang bisa kami bantu? Anda dapat menanyakan ketersediaan kamar, meminta info villa, atau memesan via Agoda.'
+                  : 'How may we assist you? Feel free to ask about availability, villa details, or book directly via Agoda.'}
               </p>
             </div>
 
             {/* Quick Action Chips */}
             <div className="space-y-1.5 pt-1">
               <div className="text-[10px] uppercase tracking-wider text-stone-400 font-semibold">
-                Pilih Pertanyaan Cepat:
+                {lang === 'ID' ? 'Pilih Pertanyaan Cepat:' : 'Quick Questions:'}
               </div>
               <div className="flex flex-col gap-1.5">
                 <button
@@ -81,7 +87,7 @@ export const FloatingWhatsApp: React.FC = () => {
                   }
                   className="text-left text-xs p-2 rounded-lg bg-white hover:bg-emerald-50 hover:text-emerald-800 border border-stone-200 hover:border-emerald-300 text-stone-700 transition-colors"
                 >
-                  🗓 Cek Ketersediaan Kamar
+                  {lang === 'ID' ? '🗓 Cek Ketersediaan Kamar' : '🗓 Check Room Availability'}
                 </button>
                 <button
                   onClick={() =>
@@ -91,7 +97,7 @@ export const FloatingWhatsApp: React.FC = () => {
                   }
                   className="text-left text-xs p-2 rounded-lg bg-white hover:bg-emerald-50 hover:text-emerald-800 border border-stone-200 hover:border-emerald-300 text-stone-700 transition-colors"
                 >
-                  🌸 Paket Romantic & Floating Breakfast
+                  {lang === 'ID' ? '🌸 Paket Romantic & Floating Breakfast' : '🌸 Romantic & Floating Breakfast'}
                 </button>
                 <a
                   href={VILLA_INFO.agodaUrl}
@@ -99,7 +105,7 @@ export const FloatingWhatsApp: React.FC = () => {
                   rel="noopener noreferrer"
                   className="text-left text-xs p-2 rounded-lg bg-[#E8D7BE]/30 hover:bg-[#E8D7BE]/50 border border-[#C2A374]/40 text-stone-900 font-medium transition-colors flex items-center justify-between"
                 >
-                  <span>🏨 Booking Instan di Agoda Resmi</span>
+                  <span>{lang === 'ID' ? '🏨 Booking Instan di Agoda Resmi' : '🏨 Instant Official Agoda Booking'}</span>
                   <ExternalLink className="w-3.5 h-3.5" />
                 </a>
               </div>
@@ -111,7 +117,7 @@ export const FloatingWhatsApp: React.FC = () => {
           <form onSubmit={handleSendCustom} className="p-3 bg-white border-t border-stone-200 flex items-center gap-2">
             <input
               type="text"
-              placeholder="Ketik pertanyaan Anda..."
+              placeholder={lang === 'ID' ? 'Ketik pertanyaan Anda...' : 'Type your question...'}
               value={customMsg}
               onChange={(e) => setCustomMsg(e.target.value)}
               className="flex-1 px-3 py-2 text-xs border border-stone-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-emerald-600 text-stone-900"
@@ -119,7 +125,7 @@ export const FloatingWhatsApp: React.FC = () => {
             <button
               type="submit"
               className="p-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white transition-colors shrink-0"
-              title="Kirim ke WhatsApp"
+              title={lang === 'ID' ? 'Kirim ke WhatsApp' : 'Send via WhatsApp'}
             >
               <Send className="w-4 h-4" />
             </button>
