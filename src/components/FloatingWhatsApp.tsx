@@ -12,7 +12,11 @@ export const FloatingWhatsApp: React.FC<FloatingWhatsAppProps> = ({ lang = 'ID' 
 
   const handleSendCustom = (e: React.FormEvent) => {
     e.preventDefault();
-    const textToSend = customMsg.trim() || 'Halo Villa Parcodetna Yogyakarta, saya ingin menanyakan informasi villa.';
+    const fallbackText =
+      lang === 'ID'
+        ? 'Halo Villa Parcodetna Yogyakarta, saya ingin menanyakan informasi villa.'
+        : 'Hello Villa Parcodetna Yogyakarta, I would like to inquire about your villa.';
+    const textToSend = customMsg.trim() || fallbackText;
     const url = `https://wa.me/${VILLA_INFO.phoneRaw}?text=${encodeURIComponent(textToSend)}`;
     window.open(url, '_blank', 'noopener,noreferrer');
     setCustomMsg('');

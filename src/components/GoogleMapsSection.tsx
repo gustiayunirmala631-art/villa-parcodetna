@@ -143,11 +143,13 @@ export const GoogleMapsSection: React.FC<MapsProps> = ({ lang }) => {
                   >
                     <div>
                       <div className="font-semibold text-stone-900">{spot.name}</div>
-                      <div className="text-[11px] text-stone-500">{spot.category} · {spot.distance}</div>
+                      <div className="text-[11px] text-stone-500">
+                        {lang === 'ID' ? spot.category : (spot.categoryEn ?? spot.category)} · {spot.distance}
+                      </div>
                     </div>
                     <div className="flex items-center gap-1 font-mono text-stone-700 bg-stone-100 px-2 py-1 rounded text-[11px] shrink-0">
                       <Clock className="w-3 h-3 text-[#A68352]" />
-                      <span>{spot.driveTime}</span>
+                      <span>{lang === 'ID' ? spot.driveTime : (spot.driveTimeEn ?? spot.driveTime)}</span>
                     </div>
                   </div>
                 ))}

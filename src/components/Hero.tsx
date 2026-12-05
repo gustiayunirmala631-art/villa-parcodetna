@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { Calendar, Users, MapPin, Search, MessageCircle, ExternalLink, ShieldCheck, Sparkles, RefreshCw } from 'lucide-react';
+import React from 'react';
+import { Calendar, Users, MapPin, Search, MessageCircle, ExternalLink, ShieldCheck, Sparkles } from 'lucide-react';
 import {
   VILLA_INFO,
   VILLA_SINGLE_UNIT,
@@ -33,20 +33,20 @@ export const Hero: React.FC<HeroProps> = ({
   onCheckOutChange,
   onGuestsChange,
 }) => {
-  const [isSyncing, setIsSyncing] = useState(false);
-
-  // Live price calculation synchronized with Agoda dates
+  // Live price calculation for selected dates
   const livePrice = calculateAgodaLivePrice(checkIn, checkOut);
 
-  const handleSyncPrice = () => {
-    setIsSyncing(true);
-    setTimeout(() => {
-      setIsSyncing(false);
-    }, 600);
-  };
+  // WhatsApp quick reservation URL with single unit, language-aware message, and live price
+  const totalDisplay =
+    currency === 'IDR'
+      ? `Rp ${livePrice.totalStayIdr.toLocaleString('id-ID')}`
+      : `$${livePrice.totalStayUsd}`;
 
-  // WhatsApp quick reservation URL with single unit and live price
-  const waMessage = `Halo Villa Parcodetna Yogyakarta,\nSaya ingin reservasi unit:\n*${VILLA_SINGLE_UNIT.name}*\n- Check-in: ${checkIn}\n- Check-out: ${checkOut} (${livePrice.nights} Malam)\n- Jumlah Tamu: ${guests} Orang\n- Estimasi Harga Agoda: ${currency === 'IDR' ? `Rp ${livePrice.totalStayIdr.toLocaleString('id-ID')}` : `$${livePrice.totalStayUsd}`}\nMohon info ketersediaan dan detail bookingnya. Terima kasih.`;
+  const waMessage =
+    lang === 'ID'
+      ? `Halo Villa Parcodetna Yogyakarta,\nSaya ingin reservasi unit:\n*${VILLA_SINGLE_UNIT.name}*\n- Check-in: ${checkIn}\n- Check-out: ${checkOut} (${livePrice.nights} Malam)\n- Jumlah Tamu: ${guests} Orang\n- Estimasi Total: ${totalDisplay}\nMohon info ketersediaan dan detail bookingnya. Terima kasih.`
+      : `Hello Villa Parcodetna Yogyakarta,\nI would like to inquire about booking:\n*${VILLA_SINGLE_UNIT.name}*\n- Check-in: ${checkIn}\n- Check-out: ${checkOut} (${livePrice.nights} ${livePrice.nights > 1 ? 'Nights' : 'Night'})\n- Guests: ${guests} ${guests > 1 ? 'Guests' : 'Guest'}\n- Estimated Total: ${totalDisplay}\nCould you please confirm availability and booking details? Thank you.`;
+
   const waUrl = `https://wa.me/${VILLA_INFO.phoneRaw}?text=${encodeURIComponent(waMessage)}`;
 
   // Agoda deep link with valid query parameters
@@ -147,7 +147,7 @@ export const Hero: React.FC<HeroProps> = ({
                     value={checkIn}
                     min={todayStr}
                     onChange={(e) => onCheckInChange(e.target.value)}
-                    className="bg-transparent border-none text-white text-xs sm:text-sm focus:outline-none w-1/2 p-0 cursor-pointer min-w-0"
+                    className="bg-transparent border-none text-white text-xs sm:text-sm focus:outline-none w-1/2 p-0 cursor-pointer min-w-0 [color-scheme:dark]"
                   />
                   <span className="text-stone-500 shrink-0">-</span>
                   <input
@@ -155,7 +155,7 @@ export const Hero: React.FC<HeroProps> = ({
                     value={checkOut}
                     min={addDaysToDateString(checkIn, 1)}
                     onChange={(e) => onCheckOutChange(e.target.value)}
-                    className="bg-transparent border-none text-white text-xs sm:text-sm focus:outline-none w-1/2 p-0 cursor-pointer min-w-0"
+                    className="bg-transparent border-none text-white text-xs sm:text-sm focus:outline-none w-1/2 p-0 cursor-pointer min-w-0 [color-scheme:dark]"
                   />
                 </div>
               </div>
@@ -211,12 +211,12 @@ export const Hero: React.FC<HeroProps> = ({
 
           </div>
 
-          {/* Real-time Agoda Price Sync Bar */}
+          {/* Transparent Rate Summary Bar */}
           <div className="mt-4 pt-3 border-t border-stone-800/80 flex flex-col sm:flex-row items-start sm:items-center justify-between text-xs text-stone-300 gap-2">
             <div className="flex items-center gap-2 sm:gap-3 flex-wrap">
               <span className="inline-flex items-center gap-1 text-[10px] sm:text-[11px] text-emerald-400 font-medium bg-emerald-950/60 px-2 py-0.5 rounded border border-emerald-800/60">
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                {lang === 'ID' ? 'Sinkron Real-time' : 'Real-time Sync'}
+                {lang === 'ID' ? 'Estimasi Tarif Resmi' : 'Official Rate Estimate'}
               </span>
               <span className="font-semibold text-white">
                 {currency === 'IDR'
@@ -224,18 +224,20 @@ export const Hero: React.FC<HeroProps> = ({
                   : `$${livePrice.avgRatePerNightUsd} / ${lang === 'ID' ? 'malam' : 'night'}`}
               </span>
               <span className="text-stone-400 text-[11px] sm:text-xs">
-                ({lang === 'ID' ? `Total ${livePrice.nights} malam` : `Total ${livePrice.nights} ${livePrice.nights > 1 ? 'nights' : 'night'}`}: {currency === 'IDR' ? `Rp ${livePrice.totalStayIdr.toLocaleString('id-ID')}` : `$${livePrice.totalStayUsd}`})
+                ({lang === 'ID' ? `Total ${livePrice.nights} malam` : `Total ${livePrice.nights} ${livePrice.nights > 1 ? 'nights' : 'night'}`}: {totalDisplay})
               </span>
+              {livePrice.isWeekendStay && (
+                <span className="text-[10px] px-2 py-0.5 rounded bg-amber-950/70 text-[#E8D7BE] border border-[#E8D7BE]/30">
+                  {lang === 'ID' ? 'Termasuk Tarif Weekend' : 'Includes Weekend Rate'}
+                </span>
+              )}
             </div>
 
-            <button
-              onClick={handleSyncPrice}
-              className="text-[#E8D7BE] hover:text-white flex items-center gap-1 text-[11px] tracking-wide uppercase transition-colors self-end sm:self-auto"
-              title={lang === 'ID' ? 'Perbarui data sinkronisasi harga' : 'Refresh synced rate'}
-            >
-              <RefreshCw className={`w-3 h-3 ${isSyncing ? 'animate-spin' : ''}`} />
-              <span>{lang === 'ID' ? 'Sinkron Ulang' : 'Refresh Rate'}</span>
-            </button>
+            <div className="text-[11px] text-stone-400 font-mono">
+              {currency === 'IDR'
+                ? `Weekday Rp 1,4 jt · Weekend Rp 1,8 jt`
+                : `Weekday $${VILLA_INFO.baseRateUsd} · Weekend $${VILLA_INFO.weekendRateUsd}`}
+            </div>
           </div>
         </div>
       </div>

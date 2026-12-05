@@ -47,7 +47,7 @@ export const FaqSection: React.FC<FaqProps> = ({ lang }) => {
                   className="w-full py-4 px-6 text-left flex items-center justify-between gap-4 focus:outline-none"
                 >
                   <span className="text-sm sm:text-base font-semibold text-stone-900 font-serif-luxury">
-                    {faq.question}
+                    {lang === 'ID' ? faq.question : (faq.questionEn ?? faq.question)}
                   </span>
                   <ChevronDown
                     className={`w-4 h-4 text-stone-500 shrink-0 transition-transform duration-200 ${
@@ -57,7 +57,7 @@ export const FaqSection: React.FC<FaqProps> = ({ lang }) => {
                 </button>
                 {isOpen && (
                   <div className="px-6 pb-5 pt-1 text-xs sm:text-sm text-stone-600 font-light leading-relaxed border-t border-stone-100">
-                    {faq.answer}
+                    {lang === 'ID' ? faq.answer : (faq.answerEn ?? faq.answer)}
                   </div>
                 )}
               </div>

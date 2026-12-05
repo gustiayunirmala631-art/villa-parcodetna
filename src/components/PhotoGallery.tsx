@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Sparkles, Maximize2, X, ChevronLeft, ChevronRight } from 'lucide-react';
 import { GALLERY_ITEMS } from '../data/villaData';
 import { GalleryItem } from '../types/villa';
@@ -11,6 +11,7 @@ interface GalleryProps {
 export const PhotoGallery: React.FC<GalleryProps> = ({ lang }) => {
   const [activeCategory, setActiveCategory] = useState<string>('all');
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+  const touchStartX = useRef<number | null>(null);
 
   const categories = [
     { id: 'all', label: lang === 'ID' ? 'Semua Foto' : 'All Photos' },
@@ -107,13 +108,13 @@ export const PhotoGallery: React.FC<GalleryProps> = ({ lang }) => {
               {/* Responsive Overlay (Always visible with subtle gradient on mobile, full hover on desktop) */}
               <div className="absolute inset-0 bg-gradient-to-t from-stone-950/85 via-stone-950/20 to-transparent sm:opacity-0 sm:group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-4 sm:p-5 text-white">
                 <span className="text-[10px] tracking-widest uppercase text-[#E8D7BE] font-medium">
-                  {item.categoryLabel}
+                  {lang === 'ID' ? item.categoryLabel : (item.categoryLabelEn ?? item.categoryLabel)}
                 </span>
                 <h4 className="text-sm sm:text-base font-serif-luxury text-white mt-1">
-                  {item.title}
+                  {lang === 'ID' ? item.title : (item.titleEn ?? item.title)}
                 </h4>
                 <p className="text-xs text-stone-300 line-clamp-2 mt-1 font-light hidden sm:block">
-                  {item.caption}
+                  {lang === 'ID' ? item.caption : (item.captionEn ?? item.caption)}
                 </p>
                 <div className="mt-2 sm:mt-3 flex items-center gap-1 text-[11px] text-[#E8D7BE]">
                   <Maximize2 className="w-3.5 h-3.5" />
@@ -130,7 +131,26 @@ export const PhotoGallery: React.FC<GalleryProps> = ({ lang }) => {
       {currentLightboxItem && lightboxIndex !== null && (
         <div
           onClick={() => setLightboxIndex(null)}
-          className="fixed inset-0 z-50 bg-stone-950/95 backdrop-blur-md flex flex-col justify-between p-3 sm:p-8 animate-fade-in-smooth"
+          onTouchStart={(e) => {
+            touchStartX.current = e.changedTouches[0]?.clientX ?? null;
+          }}
+          onTouchEnd={(e) => {
+            if (touchStartX.current === null) return;
+            const endX = e.changedTouches[0]?.clientX ?? touchStartX.current;
+            const deltaX = endX - touchStartX.current;
+            touchStartX.current = null;
+            if (Math.abs(deltaX) < 40) return;
+            if (deltaX < 0) {
+              setLightboxIndex((prev) =>
+                prev !== null && prev < filteredItems.length - 1 ? prev + 1 : 0
+              );
+            } else {
+              setLightboxIndex((prev) =>
+                prev !== null && prev > 0 ? prev - 1 : filteredItems.length - 1
+              );
+            }
+          }}
+          className="fixed inset-0 z-50 bg-stone-950/95 backdrop-blur-md flex flex-col justify-between p-3 sm:p-8 animate-fade-in-smooth select-none"
         >
           
           {/* Lightbox Top Bar */}
@@ -140,13 +160,18 @@ export const PhotoGallery: React.FC<GalleryProps> = ({ lang }) => {
           >
             <div>
               <span className="text-[10px] uppercase tracking-widest text-[#E8D7BE] block">
-                {currentLightboxItem.categoryLabel} ·{' '}
+                {lang === 'ID'
+                  ? currentLightboxItem.categoryLabel
+                  : (currentLightboxItem.categoryLabelEn ?? currentLightboxItem.categoryLabel)}{' '}
+                ·{' '}
                 {lang === 'ID'
                   ? `Foto ${lightboxIndex + 1} dari ${filteredItems.length}`
                   : `Photo ${lightboxIndex + 1} of ${filteredItems.length}`}
               </span>
               <h3 className="text-base sm:text-xl font-serif-luxury text-white truncate max-w-xs sm:max-w-md">
-                {currentLightboxItem.title}
+                {lang === 'ID'
+                  ? currentLightboxItem.title
+                  : (currentLightboxItem.titleEn ?? currentLightboxItem.title)}
               </h3>
             </div>
             <button
@@ -181,7 +206,7 @@ export const PhotoGallery: React.FC<GalleryProps> = ({ lang }) => {
             >
               <img
                 src={currentLightboxItem.imageUrl}
-                alt={currentLightboxItem.title}
+                alt={lang === 'ID' ? currentLightboxItem.title : (currentLightboxItem.titleEn ?? currentLightboxItem.title)}
                 className="max-h-[65vh] sm:max-h-[70vh] w-auto max-w-full object-contain"
               />
             </div>
@@ -206,9 +231,15 @@ export const PhotoGallery: React.FC<GalleryProps> = ({ lang }) => {
             onClick={(e) => e.stopPropagation()}
             className="max-w-2xl mx-auto text-center text-xs sm:text-sm text-stone-300 font-light border-t border-stone-800/80 pt-2 sm:pt-3"
           >
-            <p className="line-clamp-2 sm:line-clamp-none">{currentLightboxItem.caption}</p>
+            <p className="line-clamp-2 sm:line-clamp-none">
+              {lang === 'ID'
+                ? currentLightboxItem.caption
+                : (currentLightboxItem.captionEn ?? currentLightboxItem.caption)}
+            </p>
             <div className="mt-1 text-[10px] text-stone-500">
-              {lang === 'ID' ? 'Ketuk area luar atau tombol ESC untuk menutup' : 'Tap outside or press ESC to close'}
+              {lang === 'ID'
+                ? 'Geser foto, ketuk area luar, atau tekan ESC untuk menutup'
+                : 'Swipe photo, tap outside, or press ESC to close'}
             </div>
           </div>
 

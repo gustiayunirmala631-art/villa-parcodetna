@@ -40,7 +40,7 @@ export const AboutSection: React.FC<AboutProps> = ({ lang }) => {
             <div className="absolute top-4 left-4 bg-stone-900/85 backdrop-blur-md text-white p-2.5 sm:p-3.5 rounded-lg border border-white/10 text-xs">
               <div className="flex items-center gap-1.5 text-[#E8D7BE]">
                 <MapPin className="w-3.5 h-3.5 shrink-0" />
-                <span className="font-semibold tracking-wider uppercase text-[10px] sm:text-[11px]">Sleman, Yogyakarta</span>
+                <span className="font-semibold tracking-wider uppercase text-[10px] sm:text-[11px]">Ngaglik, Sleman, Yogyakarta</span>
               </div>
               <p className="text-stone-300 text-[10px] sm:text-[11px] mt-0.5">
                 {lang === 'ID' ? 'Suasana Sejuk Dekat Lereng Merapi' : 'Cool Breeze Near Mount Merapi'}

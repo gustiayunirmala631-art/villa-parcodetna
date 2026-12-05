@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { MessageCircle, Send, Calendar, Users, CheckCircle2, PhoneCall } from 'lucide-react';
 import {
   VILLA_INFO,
@@ -33,22 +33,15 @@ export const WhatsAppBookingSection: React.FC<WhatsAppProps> = ({
   const maxGuests = VILLA_SINGLE_UNIT.maxGuests;
 
   const [guestName, setGuestName] = useState('');
-  const [adults, setAdults] = useState(guests);
   const [children, setChildren] = useState(0);
   const [specialNotes, setSpecialNotes] = useState('');
 
-  // Keep local adults/children aligned when guests changes from Hero
-  useEffect(() => {
-    if (adults + children !== guests) {
-      const clampedChildren = Math.min(children, Math.max(0, guests - 1));
-      setChildren(clampedChildren);
-      setAdults(Math.max(1, guests - clampedChildren));
-    }
-  }, [guests]);
+  // Derive adults & clamped children cleanly from shared guests count
+  const safeChildren = Math.min(children, Math.max(0, guests - 1));
+  const adults = Math.max(1, guests - safeChildren);
 
   const handleAdultsChange = (newAdults: number) => {
-    const nextChildren = newAdults + children > maxGuests ? Math.max(0, maxGuests - newAdults) : children;
-    setAdults(newAdults);
+    const nextChildren = Math.min(safeChildren, Math.max(0, maxGuests - newAdults));
     setChildren(nextChildren);
     onGuestsChange(Math.min(maxGuests, newAdults + nextChildren));
   };
@@ -63,16 +56,32 @@ export const WhatsAppBookingSection: React.FC<WhatsAppProps> = ({
   // Calculate nights and live price
   const livePrice = calculateAgodaLivePrice(checkIn, checkOut);
 
-  // Generate formatted WhatsApp message
+  // Generate formatted WhatsApp message in active language
   const generateMessage = () => {
-    const notesText = specialNotes.trim() ? `\n- Catatan: ${specialNotes.trim()}` : '';
+    const totalPriceStr =
+      currency === 'IDR'
+        ? `Rp ${livePrice.totalStayIdr.toLocaleString('id-ID')}`
+        : `$${livePrice.totalStayUsd}`;
 
+    if (lang === 'EN') {
+      const notesText = specialNotes.trim() ? `\n- Notes: ${specialNotes.trim()}` : '';
+      return `Hello Villa Parcodetna Yogyakarta,\nI would like to request a villa reservation:\n*${VILLA_SINGLE_UNIT.name}*\n\n` +
+        `- Guest Name: ${guestName.trim() || 'Prospective Guest'}\n` +
+        `- Check-in: ${checkIn}\n` +
+        `- Check-out: ${checkOut} (${livePrice.nights} ${livePrice.nights > 1 ? 'Nights' : 'Night'})\n` +
+        `- Guests: ${adults} ${adults > 1 ? 'Adults' : 'Adult'}${safeChildren > 0 ? `, ${safeChildren} ${safeChildren > 1 ? 'Children' : 'Child'}` : ''} (Total ${adults + safeChildren})\n` +
+        `- Estimated Total: ${totalPriceStr}` +
+        notesText +
+        `\n\nPlease confirm unit availability and payment instructions. Thank you!`;
+    }
+
+    const notesText = specialNotes.trim() ? `\n- Catatan: ${specialNotes.trim()}` : '';
     return `Halo Villa Parcodetna Yogyakarta,\nSaya ingin melakukan reservasi villa:\n*${VILLA_SINGLE_UNIT.name}*\n\n` +
       `- Nama Pemesan: ${guestName.trim() || 'Tamu Calon Menginap'}\n` +
       `- Check-in: ${checkIn}\n` +
       `- Check-out: ${checkOut} (${livePrice.nights} Malam)\n` +
-      `- Jumlah Tamu: ${adults} Dewasa${children > 0 ? `, ${children} Anak` : ''} (Total ${adults + children} Orang)\n` +
-      `- Estimasi Total (Sinkron Agoda): ${currency === 'IDR' ? `Rp ${livePrice.totalStayIdr.toLocaleString('id-ID')}` : `$${livePrice.totalStayUsd}`}` +
+      `- Jumlah Tamu: ${adults} Dewasa${safeChildren > 0 ? `, ${safeChildren} Anak` : ''} (Total ${adults + safeChildren} Orang)\n` +
+      `- Estimasi Total: ${totalPriceStr}` +
       notesText +
       `\n\nMohon konfirmasi ketersediaan unit dan panduan pembayarannya. Terima kasih!`;
   };
@@ -214,7 +223,7 @@ export const WhatsAppBookingSection: React.FC<WhatsAppProps> = ({
                     <div className="flex items-center gap-2 px-3 py-2 rounded-lg border border-stone-300 bg-white">
                       <Users className="w-4 h-4 text-stone-500 shrink-0" />
                       <select
-                        value={children}
+                        value={safeChildren}
                         onChange={(e) => handleChildrenChange(Number(e.target.value))}
                         className="w-full text-sm text-stone-900 focus:outline-none bg-transparent"
                       >
@@ -229,8 +238,8 @@ export const WhatsAppBookingSection: React.FC<WhatsAppProps> = ({
                 </div>
                 <p className="text-[11px] text-stone-500">
                   {lang === 'ID'
-                    ? `Total tamu: ${adults + children} dari kapasitas maksimal ${maxGuests} tamu.`
-                    : `Total guests: ${adults + children} of maximum ${maxGuests} guests capacity.`}
+                    ? `Total tamu: ${adults + safeChildren} dari kapasitas maksimal ${maxGuests} tamu.`
+                    : `Total guests: ${adults + safeChildren} of maximum ${maxGuests} guests capacity.`}
                 </p>
               </div>
 

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { BedDouble, Bath, Users, Maximize, Waves, Check, ExternalLink, MessageCircle, Sparkles, RefreshCw, Calendar, ShieldCheck, Zap } from 'lucide-react';
+import { BedDouble, Bath, Users, Maximize, Waves, Check, ExternalLink, MessageCircle, Sparkles, Calendar, ShieldCheck, Zap } from 'lucide-react';
 import {
   VILLA_SINGLE_UNIT,
   VILLA_INFO,
@@ -31,25 +31,26 @@ export const VillaSuites: React.FC<VillaSuitesProps> = ({
   onCheckOutChange,
 }) => {
   const [activeImageIdx, setActiveImageIdx] = useState(0);
-  const [isRefreshing, setIsRefreshing] = useState(false);
 
   const livePrice = calculateAgodaLivePrice(checkIn, checkOut);
-
-  const handleRefreshRate = () => {
-    setIsRefreshing(true);
-    setTimeout(() => {
-      setIsRefreshing(false);
-    }, 600);
-  };
-
   const currentImg = VILLA_SINGLE_UNIT.images[activeImageIdx] || VILLA_SINGLE_UNIT.featuredImage;
 
   // Real-time deep link to Agoda with valid query params
   const agodaLiveUrl = buildAgodaUrl(checkIn, checkOut, guests);
 
-  // WhatsApp inquiry prefilled with single unit and live calculated stay price
-  const waInquiryText = `Halo Villa Parcodetna Yogyakarta,\nSaya ingin reservasi:\n*${VILLA_SINGLE_UNIT.name}*\n- Check-in: ${checkIn}\n- Check-out: ${checkOut} (${livePrice.nights} Malam)\n- Jumlah Tamu: ${guests} Orang\n- Estimasi Harga Sinkron Agoda: ${currency === 'IDR' ? `Rp ${livePrice.totalStayIdr.toLocaleString('id-ID')}` : `$${livePrice.totalStayUsd}`}\nMohon konfirmasi ketersediaan unit untuk tanggal tersebut. Terima kasih.`;
+  // WhatsApp inquiry prefilled with single unit, language-aware text, and live calculated stay price
+  const totalDisplay =
+    currency === 'IDR'
+      ? `Rp ${livePrice.totalStayIdr.toLocaleString('id-ID')}`
+      : `$${livePrice.totalStayUsd}`;
+
+  const waInquiryText =
+    lang === 'ID'
+      ? `Halo Villa Parcodetna Yogyakarta,\nSaya ingin reservasi:\n*${VILLA_SINGLE_UNIT.name}*\n- Check-in: ${checkIn}\n- Check-out: ${checkOut} (${livePrice.nights} Malam)\n- Jumlah Tamu: ${guests} Orang\n- Estimasi Total: ${totalDisplay}\nMohon konfirmasi ketersediaan unit untuk tanggal tersebut. Terima kasih.`
+      : `Hello Villa Parcodetna Yogyakarta,\nI would like to book:\n*${VILLA_SINGLE_UNIT.name}*\n- Check-in: ${checkIn}\n- Check-out: ${checkOut} (${livePrice.nights} ${livePrice.nights > 1 ? 'Nights' : 'Night'})\n- Guests: ${guests} ${guests > 1 ? 'Guests' : 'Guest'}\n- Estimated Total: ${totalDisplay}\nPlease confirm availability for these dates. Thank you.`;
+
   const waInquiryUrl = `https://wa.me/${VILLA_INFO.phoneRaw}?text=${encodeURIComponent(waInquiryText)}`;
+  const featureList = lang === 'ID' ? VILLA_SINGLE_UNIT.features : (VILLA_SINGLE_UNIT.featuresEn ?? VILLA_SINGLE_UNIT.features);
 
   return (
     <section id="villas" className="py-20 bg-stone-100/70 border-b border-stone-200/80">
@@ -181,7 +182,7 @@ export const VillaSuites: React.FC<VillaSuitesProps> = ({
                     {lang === 'ID' ? 'Fasilitas Unggulan Villa:' : 'Key Villa Features:'}
                   </span>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-xs text-stone-700">
-                    {VILLA_SINGLE_UNIT.features.map((feat, idx) => (
+                    {featureList.map((feat, idx) => (
                       <div key={idx} className="flex items-center gap-1.5">
                         <Check className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
                         <span className="truncate">{feat}</span>
@@ -190,21 +191,18 @@ export const VillaSuites: React.FC<VillaSuitesProps> = ({
                   </div>
                 </div>
 
-                {/* REAL-TIME AGODA PRICE SYNC WIDGET */}
+                {/* TRANSPARENT RATE CALCULATOR WIDGET */}
                 <div className="mt-4 p-4 rounded-xl bg-white border border-[#E8D7BE] shadow-xs space-y-3">
-                  <div className="flex items-center justify-between pb-2 border-b border-stone-100">
+                  <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-stone-100">
                     <div className="flex items-center gap-1.5 text-xs font-semibold text-stone-900">
                       <Zap className="w-4 h-4 text-emerald-600" />
-                      <span>{lang === 'ID' ? 'Sinkronisasi Harga Agoda Real-time' : 'Real-time Agoda Rate Sync'}</span>
+                      <span>{lang === 'ID' ? 'Kalkulator Tarif Menginap' : 'Stay Rate Calculator'}</span>
                     </div>
-                    <button
-                      onClick={handleRefreshRate}
-                      className="text-[11px] text-stone-500 hover:text-stone-900 flex items-center gap-1 transition-colors"
-                      title={lang === 'ID' ? 'Perbarui harga dari Agoda' : 'Refresh rate from Agoda'}
-                    >
-                      <RefreshCw className={`w-3 h-3 ${isRefreshing ? 'animate-spin text-emerald-600' : ''}`} />
-                      <span>{lang === 'ID' ? 'Sinkron' : 'Sync'}</span>
-                    </button>
+                    <span className="text-[10px] font-mono text-stone-500 bg-stone-100 px-2 py-0.5 rounded">
+                      {currency === 'IDR'
+                        ? 'Weekday 1,4jt · Weekend 1,8jt'
+                        : `Weekday $${VILLA_INFO.baseRateUsd} · Weekend $${VILLA_INFO.weekendRateUsd}`}
+                    </span>
                   </div>
 
                   {/* Interactive Date Picker for live price calculation */}
@@ -266,8 +264,12 @@ export const VillaSuites: React.FC<VillaSuitesProps> = ({
                     </div>
                   </div>
 
-                  <div className="text-[10px] text-stone-400 flex items-center justify-between gap-2">
-                    <span>{lang === 'ID' ? '*Termasuk pajak & biaya layanan Agoda' : '*Includes Agoda taxes & service fees'}</span>
+                  <div className="text-[10px] text-stone-400 flex flex-wrap items-center justify-between gap-2">
+                    <span>
+                      {livePrice.isWeekendStay
+                        ? (lang === 'ID' ? '*Mencakup malam weekend (Jumat/Sabtu)' : '*Includes weekend nights (Fri/Sat)')
+                        : (lang === 'ID' ? '*Tarif hari biasa (Minggu–Kamis)' : '*Standard weekday rate (Sun–Thu)')}
+                    </span>
                     <span className="text-emerald-700 font-medium">{lang === 'ID' ? 'Garansi Harga Terbaik' : 'Best Price Guarantee'}</span>
                   </div>
                 </div>

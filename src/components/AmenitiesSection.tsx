@@ -69,10 +69,10 @@ export const AmenitiesSection: React.FC<AmenitiesProps> = ({ lang }) => {
                 {getIcon(amenity.iconName)}
               </div>
               <h3 className="text-base font-semibold text-stone-900 mb-2">
-                {amenity.title}
+                {lang === 'ID' ? amenity.title : (amenity.titleEn ?? amenity.title)}
               </h3>
               <p className="text-xs text-stone-600 font-light leading-relaxed">
-                {amenity.description}
+                {lang === 'ID' ? amenity.description : (amenity.descriptionEn ?? amenity.description)}
               </p>
             </div>
           ))}

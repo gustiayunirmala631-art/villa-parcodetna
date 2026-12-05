@@ -58,11 +58,11 @@ export const GuestReviews: React.FC<ReviewsProps> = ({ lang }) => {
                 <Quote className="w-6 h-6 text-[#E8D7BE] rotate-180 opacity-60" />
 
                 <h3 className="font-serif-luxury text-base font-semibold text-stone-900">
-                  "{review.title}"
+                  "{lang === 'ID' ? review.title : (review.titleEn ?? review.title)}"
                 </h3>
 
                 <p className="text-xs sm:text-sm text-stone-600 font-light leading-relaxed">
-                  {review.comment}
+                  {lang === 'ID' ? review.comment : (review.commentEn ?? review.comment)}
                 </p>
               </div>
 
@@ -71,7 +71,9 @@ export const GuestReviews: React.FC<ReviewsProps> = ({ lang }) => {
                   <div className="font-semibold text-stone-900">{review.author}</div>
                   <div className="text-[11px] text-stone-400">{review.location}</div>
                 </div>
-                <div className="text-[11px] text-stone-400 font-mono">{review.date}</div>
+                <div className="text-[11px] text-stone-400 font-mono">
+                  {lang === 'ID' ? review.date : (review.dateEn ?? review.date)}
+                </div>
               </div>
             </div>
           ))}
