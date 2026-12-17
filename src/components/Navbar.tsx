@@ -64,8 +64,8 @@ export const Navbar: React.FC<NavbarProps> = ({ currency, setCurrency, lang, set
             href="#hero"
             className="flex items-center gap-2 group whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C2A374]"
           >
-            <span className="font-serif-luxury text-lg sm:text-2xl tracking-[0.15em] sm:tracking-[0.2em] font-normal uppercase text-white group-hover:text-[#E8D7BE] transition-colors">
-              Villa Parcodetna
+            <span className="font-serif-luxury text-lg sm:text-2xl tracking-[0.12em] sm:tracking-[0.18em] font-normal uppercase text-white group-hover:text-[#E8D7BE] transition-colors">
+              Parco d'Etna Villa
             </span>
           </a>
 
@@ -117,12 +117,14 @@ export const Navbar: React.FC<NavbarProps> = ({ currency, setCurrency, lang, set
             {/* Direct WhatsApp Callout */}
             <a
               href={`https://wa.me/${VILLA_INFO.phoneRaw}?text=${encodeURIComponent(
-                'Halo Villa Parcodetna Yogyakarta, saya ingin menanyakan ketersediaan kamar.'
+                lang === 'ID'
+                  ? "Halo, saya mau tanya villa Parco d'Etna untuk tanggal ... jumlah tamu ... orang."
+                  : "Hello, I would like to inquire about Parco d'Etna Villa for dates ... guests ..."
               )}`}
               target="_blank"
               rel="noopener noreferrer"
               className="p-2 text-emerald-400 hover:text-emerald-300 hover:bg-emerald-950/40 rounded transition-colors"
-              title="Chat WhatsApp Langsung"
+              title="Chat WhatsApp"
             >
               <MessageCircle className="w-4 h-4" />
             </a>
@@ -216,14 +218,16 @@ export const Navbar: React.FC<NavbarProps> = ({ currency, setCurrency, lang, set
             </a>
             <a
               href={`https://wa.me/${VILLA_INFO.phoneRaw}?text=${encodeURIComponent(
-                'Halo Villa Parcodetna, saya ingin reservasi villa.'
+                lang === 'ID'
+                  ? "Halo, saya mau tanya villa Parco d'Etna untuk tanggal ... jumlah tamu ... orang."
+                  : "Hello, I would like to inquire about Parco d'Etna Villa for dates ... guests ..."
               )}`}
               target="_blank"
               rel="noopener noreferrer"
               className="w-full py-2.5 px-4 text-center text-xs tracking-wider uppercase font-semibold text-white bg-emerald-700 hover:bg-emerald-600 rounded flex items-center justify-center gap-2"
             >
               <MessageCircle className="w-4 h-4" />
-              <span>WhatsApp: {VILLA_INFO.phoneDisplay}</span>
+              <span>{lang === 'ID' ? 'Tanya & Booking via WhatsApp' : 'Ask & Book via WhatsApp'}</span>
             </a>
           </div>
         </div>

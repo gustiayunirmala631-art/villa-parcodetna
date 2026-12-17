@@ -62,28 +62,25 @@ export const WhatsAppBookingSection: React.FC<WhatsAppProps> = ({
       currency === 'IDR'
         ? `Rp ${livePrice.totalStayIdr.toLocaleString('id-ID')}`
         : `$${livePrice.totalStayUsd}`;
+    const totalGuestsCount = adults + safeChildren;
 
     if (lang === 'EN') {
-      const notesText = specialNotes.trim() ? `\n- Notes: ${specialNotes.trim()}` : '';
-      return `Hello Villa Parcodetna Yogyakarta,\nI would like to request a villa reservation:\n*${VILLA_SINGLE_UNIT.name}*\n\n` +
-        `- Guest Name: ${guestName.trim() || 'Prospective Guest'}\n` +
-        `- Check-in: ${checkIn}\n` +
-        `- Check-out: ${checkOut} (${livePrice.nights} ${livePrice.nights > 1 ? 'Nights' : 'Night'})\n` +
-        `- Guests: ${adults} ${adults > 1 ? 'Adults' : 'Adult'}${safeChildren > 0 ? `, ${safeChildren} ${safeChildren > 1 ? 'Children' : 'Child'}` : ''} (Total ${adults + safeChildren})\n` +
-        `- Estimated Total: ${totalPriceStr}` +
+      const nameLine = guestName.trim() ? `\n- Name: ${guestName.trim()}` : '';
+      const notesText = specialNotes.trim() ? `\n- Special Request: ${specialNotes.trim()}` : '';
+      return `Hello, I would like to inquire about Parco d'Etna Villa for dates ${checkIn} to ${checkOut} (${livePrice.nights} ${livePrice.nights > 1 ? 'nights' : 'night'}), ${totalGuestsCount} guests (${adults} ${adults > 1 ? 'adults' : 'adult'}${safeChildren > 0 ? `, ${safeChildren} ${safeChildren > 1 ? 'children' : 'child'}` : ''}).` +
+        nameLine +
+        `\n- Estimated Total: ${totalPriceStr}` +
         notesText +
-        `\n\nPlease confirm unit availability and payment instructions. Thank you!`;
+        `\n\nCould you please confirm availability? Thank you!`;
     }
 
-    const notesText = specialNotes.trim() ? `\n- Catatan: ${specialNotes.trim()}` : '';
-    return `Halo Villa Parcodetna Yogyakarta,\nSaya ingin melakukan reservasi villa:\n*${VILLA_SINGLE_UNIT.name}*\n\n` +
-      `- Nama Pemesan: ${guestName.trim() || 'Tamu Calon Menginap'}\n` +
-      `- Check-in: ${checkIn}\n` +
-      `- Check-out: ${checkOut} (${livePrice.nights} Malam)\n` +
-      `- Jumlah Tamu: ${adults} Dewasa${safeChildren > 0 ? `, ${safeChildren} Anak` : ''} (Total ${adults + safeChildren} Orang)\n` +
-      `- Estimasi Total: ${totalPriceStr}` +
+    const nameLine = guestName.trim() ? `\n- Nama: ${guestName.trim()}` : '';
+    const notesText = specialNotes.trim() ? `\n- Catatan / Request Khusus: ${specialNotes.trim()}` : '';
+    return `Halo, saya mau tanya villa Parco d'Etna untuk tanggal ${checkIn} s/d ${checkOut} (${livePrice.nights} malam), jumlah tamu ${totalGuestsCount} orang (${adults} dewasa${safeChildren > 0 ? `, ${safeChildren} anak` : ''}).` +
+      nameLine +
+      `\n- Estimasi Total: ${totalPriceStr}` +
       notesText +
-      `\n\nMohon konfirmasi ketersediaan unit dan panduan pembayarannya. Terima kasih!`;
+      `\n\nMohon info ketersediaan dan detail bookingnya. Terima kasih!`;
   };
 
   const messageText = generateMessage();
@@ -105,12 +102,12 @@ export const WhatsAppBookingSection: React.FC<WhatsAppProps> = ({
             <span>{lang === 'ID' ? 'Reservasi Langsung WhatsApp' : 'Direct WhatsApp Reservation'}</span>
           </div>
           <h2 className="text-3xl sm:text-4xl font-serif-luxury font-normal text-stone-950">
-            {lang === 'ID' ? 'Format Pemesanan Cepat Villa Parcodetna' : 'Quick Reservation via WhatsApp'}
+            {lang === 'ID' ? "Tanya & Booking Cepat Parco d'Etna Villa" : "Quick Inquiry & Booking — Parco d'Etna Villa"}
           </h2>
           <p className="text-stone-600 font-light text-sm sm:text-base leading-relaxed">
             {lang === 'ID'
-              ? `Kirim detail menginap Anda langsung ke WhatsApp resmi ${VILLA_INFO.phoneDisplay}. Tim kami akan merespons cepat untuk konfirmasi tanggal dan bantuan reservasi.`
-              : `Send your stay details directly to our official WhatsApp at ${VILLA_INFO.phoneDisplay} for swift assistance.`}
+              ? `Booking langsung lebih mudah untuk rombongan dan request khusus. Kirim detail menginap Anda ke WhatsApp resmi ${VILLA_INFO.phoneDisplay}.`
+              : `Direct booking is easier for groups and special requests. Send your stay details directly to our official WhatsApp at ${VILLA_INFO.phoneDisplay}.`}
           </p>
         </div>
 
@@ -258,17 +255,23 @@ export const WhatsAppBookingSection: React.FC<WhatsAppProps> = ({
               </div>
 
               {/* Submit CTA Button */}
-              <button
-                type="submit"
-                className="w-full py-3.5 sm:py-4 px-4 sm:px-6 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white font-semibold text-xs tracking-wider uppercase transition-all shadow-md hover:shadow-lg flex items-center justify-center gap-2"
-              >
-                <MessageCircle className="w-5 h-5 shrink-0" />
-                <span className="truncate">
-                  {lang === 'ID' ? 'Kirim Reservasi ke WhatsApp' : 'Send Reservation via WhatsApp'}{' '}
-                  <span className="hidden sm:inline">({VILLA_INFO.phoneDisplay})</span>
-                </span>
-                <Send className="w-4 h-4 ml-1 shrink-0" />
-              </button>
+              <div className="space-y-2">
+                <button
+                  type="submit"
+                  className="w-full py-3.5 sm:py-4 px-4 sm:px-6 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white font-semibold text-xs tracking-wider uppercase transition-all shadow-md hover:shadow-lg flex items-center justify-center gap-2"
+                >
+                  <MessageCircle className="w-5 h-5 shrink-0" />
+                  <span className="truncate">
+                    {lang === 'ID' ? 'Tanya & Booking via WhatsApp' : 'Ask & Book via WhatsApp'}
+                  </span>
+                  <Send className="w-4 h-4 ml-1 shrink-0" />
+                </button>
+                <p className="text-[11px] text-stone-500 text-center">
+                  {lang === 'ID'
+                    ? 'Booking langsung lebih mudah untuk rombongan dan request khusus.'
+                    : 'Direct booking is easier for groups and special requests.'}
+                </p>
+              </div>
 
             </form>
           </div>
@@ -320,14 +323,16 @@ export const WhatsAppBookingSection: React.FC<WhatsAppProps> = ({
               <div className="flex flex-col sm:flex-row gap-3 pt-1">
                 <a
                   href={`https://wa.me/${VILLA_INFO.phoneRaw}?text=${encodeURIComponent(
-                    'Halo Villa Parcodetna Yogyakarta, saya ingin bertanya seputar ketersediaan kamar hari ini.'
+                    lang === 'ID'
+                      ? "Halo, saya mau tanya villa Parco d'Etna untuk tanggal ... jumlah tamu ... orang."
+                      : "Hello, I would like to inquire about Parco d'Etna Villa for dates ... guests ..."
                   )}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex-1 py-3 px-4 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs font-semibold tracking-wider uppercase text-center flex items-center justify-center gap-2 transition-colors"
                 >
                   <MessageCircle className="w-4 h-4 text-emerald-700" />
-                  <span>{lang === 'ID' ? 'Chat Langsung WA' : 'Direct WA Chat'}</span>
+                  <span>{lang === 'ID' ? 'Chat WhatsApp' : 'Chat WhatsApp'}</span>
                 </a>
 
                 <a

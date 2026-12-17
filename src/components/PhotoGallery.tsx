@@ -63,7 +63,7 @@ export const PhotoGallery: React.FC<GalleryProps> = ({ lang }) => {
             <span>{lang === 'ID' ? 'Galeri Keindahan' : 'Visual Gallery'}</span>
           </div>
           <h2 className="text-3xl sm:text-4xl font-serif-luxury font-normal text-stone-950">
-            {lang === 'ID' ? 'Sudut Pesona Villa Parcodetna Yogyakarta' : 'The Visual Essence of Parcodetna'}
+            {lang === 'ID' ? "Sudut Pesona Parco d'Etna Villa Kaliurang" : "The Visual Essence of Parco d'Etna Villa"}
           </h2>
           <p className="text-stone-600 font-light text-sm sm:text-base leading-relaxed">
             {lang === 'ID'

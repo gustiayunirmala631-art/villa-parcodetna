@@ -14,8 +14,8 @@ export const FloatingWhatsApp: React.FC<FloatingWhatsAppProps> = ({ lang = 'ID' 
     e.preventDefault();
     const fallbackText =
       lang === 'ID'
-        ? 'Halo Villa Parcodetna Yogyakarta, saya ingin menanyakan informasi villa.'
-        : 'Hello Villa Parcodetna Yogyakarta, I would like to inquire about your villa.';
+        ? "Halo, saya mau tanya villa Parco d'Etna untuk tanggal ... jumlah tamu ... orang."
+        : "Hello, I would like to inquire about Parco d'Etna Villa for dates ... guests ...";
     const textToSend = customMsg.trim() || fallbackText;
     const url = `https://wa.me/${VILLA_INFO.phoneRaw}?text=${encodeURIComponent(textToSend)}`;
     window.open(url, '_blank', 'noopener,noreferrer');
@@ -41,15 +41,15 @@ export const FloatingWhatsApp: React.FC<FloatingWhatsAppProps> = ({ lang = 'ID' 
             <div className="flex items-center gap-3">
               <div className="relative">
                 <div className="w-10 h-10 rounded-full bg-emerald-700 flex items-center justify-center font-serif-luxury font-bold text-white shadow">
-                  VP
+                  PE
                 </div>
                 <div className="absolute bottom-0 right-0 w-3 h-3 bg-emerald-400 border-2 border-stone-900 rounded-full" />
               </div>
               <div>
-                <h4 className="text-sm font-semibold">Concierge Villa Parcodetna</h4>
+                <h4 className="text-sm font-semibold">Parco d'Etna Villa</h4>
                 <p className="text-[11px] text-emerald-400 flex items-center gap-1">
                   <span>● Online</span>
-                  <span className="text-stone-400">· Yogyakarta</span>
+                  <span className="text-stone-400">· Kaliurang, Yogyakarta</span>
                 </p>
               </div>
             </div>
@@ -68,12 +68,12 @@ export const FloatingWhatsApp: React.FC<FloatingWhatsAppProps> = ({ lang = 'ID' 
             {/* Villa greeting bubble */}
             <div className="bg-white p-3.5 rounded-xl rounded-tl-none border border-stone-200 text-xs text-stone-800 leading-relaxed shadow-xs">
               <p className="font-medium text-stone-900 mb-1">
-                {lang === 'ID' ? 'Halo! Selamat datang di Villa Parcodetna Jogja 🌿' : 'Hello! Welcome to Villa Parcodetna Jogja 🌿'}
+                {lang === 'ID' ? "Halo! Selamat datang di Parco d'Etna Villa 🌿" : "Hello! Welcome to Parco d'Etna Villa 🌿"}
               </p>
               <p className="text-stone-600">
                 {lang === 'ID'
-                  ? 'Ada yang bisa kami bantu? Anda dapat menanyakan ketersediaan kamar, meminta info villa, atau memesan via Agoda.'
-                  : 'How may we assist you? Feel free to ask about availability, villa details, or book directly via Agoda.'}
+                  ? 'Booking langsung lebih mudah untuk rombongan dan request khusus. Silakan tanya tanggal & jumlah tamu Anda.'
+                  : 'Direct booking is easier for groups and special requests. Ask us about your dates & group size.'}
               </p>
             </div>
 
@@ -86,12 +86,14 @@ export const FloatingWhatsApp: React.FC<FloatingWhatsAppProps> = ({ lang = 'ID' 
                 <button
                   onClick={() =>
                     handleQuickClick(
-                      'Halo Villa Parcodetna, saya ingin cek ketersediaan kamar untuk akhir pekan ini.'
+                      lang === 'ID'
+                        ? "Halo, saya mau tanya villa Parco d'Etna untuk tanggal ... jumlah tamu ... orang."
+                        : "Hello, I would like to inquire about Parco d'Etna Villa for dates ... guests ..."
                     )
                   }
                   className="text-left text-xs p-2 rounded-lg bg-white hover:bg-emerald-50 hover:text-emerald-800 border border-stone-200 hover:border-emerald-300 text-stone-700 transition-colors"
                 >
-                  {lang === 'ID' ? '🗓 Cek Ketersediaan Kamar' : '🗓 Check Room Availability'}
+                  {lang === 'ID' ? '🗓 Tanya & Booking via WhatsApp' : '🗓 Ask & Book via WhatsApp'}
                 </button>
                 <a
                   href={VILLA_INFO.agodaUrl}
@@ -132,7 +134,7 @@ export const FloatingWhatsApp: React.FC<FloatingWhatsAppProps> = ({ lang = 'ID' 
       <button
         onClick={() => setIsOpen(!isOpen)}
         className="relative group p-3.5 sm:p-4 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white shadow-xl hover:shadow-2xl transition-all duration-300 hover:scale-105 flex items-center justify-center focus:outline-none focus:ring-4 focus:ring-emerald-300"
-        aria-label="Buka WhatsApp Concierge Villa Parcodetna"
+        aria-label="Buka WhatsApp Parco d'Etna Villa"
       >
         {isOpen ? (
           <X className="w-5 h-5 sm:w-6 sm:h-6" />

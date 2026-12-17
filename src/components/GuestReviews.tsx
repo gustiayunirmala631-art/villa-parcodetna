@@ -18,15 +18,17 @@ export const GuestReviews: React.FC<ReviewsProps> = ({ lang }) => {
             <span>{lang === 'ID' ? 'Ulasan Tamu Nyata' : 'Guest Reviews & Trust'}</span>
           </div>
           <h2 className="text-3xl sm:text-4xl font-serif-luxury font-normal text-stone-950">
-            {lang === 'ID' ? 'Kisah Pengalaman Menginap di Parcodetna' : 'Memories Created at Villa Parcodetna'}
+            {lang === 'ID' ? "Kisah Pengalaman Menginap di Parco d'Etna Villa" : "Memories Created at Parco d'Etna Villa"}
           </h2>
-          <div className="flex items-center justify-center gap-2 text-sm text-stone-600 font-light">
+          <div className="flex flex-wrap items-center justify-center gap-2 text-sm text-stone-600 font-light">
             <div className="flex items-center text-amber-500">
               {[...Array(5)].map((_, i) => (
                 <Star key={i} className="w-4 h-4 fill-amber-400 text-amber-400" />
               ))}
             </div>
-            <span className="font-semibold text-stone-900">{VILLA_INFO.rating} / 5.0</span>
+            <span className="font-semibold text-stone-900">
+              ★ {lang === 'ID' ? VILLA_INFO.agodaScoreDisplayId : VILLA_INFO.agodaScore} / 10 Agoda ({lang === 'ID' ? 'Spektakuler' : 'Spectacular'})
+            </span>
             <span>·</span>
             <span>
               {VILLA_INFO.totalReviews}+{' '}

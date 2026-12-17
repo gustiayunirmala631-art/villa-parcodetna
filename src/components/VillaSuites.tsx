@@ -6,6 +6,7 @@ import {
   calculateAgodaLivePrice,
   addDaysToDateString,
   buildAgodaUrl,
+  buildWhatsAppInquiryMessage,
 } from '../data/villaData';
 import { ImageWithFallback } from './ImageWithFallback';
 
@@ -38,17 +39,8 @@ export const VillaSuites: React.FC<VillaSuitesProps> = ({
   // Real-time deep link to Agoda with valid query params
   const agodaLiveUrl = buildAgodaUrl(checkIn, checkOut, guests);
 
-  // WhatsApp inquiry prefilled with single unit, language-aware text, and live calculated stay price
-  const totalDisplay =
-    currency === 'IDR'
-      ? `Rp ${livePrice.totalStayIdr.toLocaleString('id-ID')}`
-      : `$${livePrice.totalStayUsd}`;
-
-  const waInquiryText =
-    lang === 'ID'
-      ? `Halo Villa Parcodetna Yogyakarta,\nSaya ingin reservasi:\n*${VILLA_SINGLE_UNIT.name}*\n- Check-in: ${checkIn}\n- Check-out: ${checkOut} (${livePrice.nights} Malam)\n- Jumlah Tamu: ${guests} Orang\n- Estimasi Total: ${totalDisplay}\nMohon konfirmasi ketersediaan unit untuk tanggal tersebut. Terima kasih.`
-      : `Hello Villa Parcodetna Yogyakarta,\nI would like to book:\n*${VILLA_SINGLE_UNIT.name}*\n- Check-in: ${checkIn}\n- Check-out: ${checkOut} (${livePrice.nights} ${livePrice.nights > 1 ? 'Nights' : 'Night'})\n- Guests: ${guests} ${guests > 1 ? 'Guests' : 'Guest'}\n- Estimated Total: ${totalDisplay}\nPlease confirm availability for these dates. Thank you.`;
-
+  // WhatsApp inquiry prefilled with official Parco d'Etna Villa template
+  const waInquiryText = buildWhatsAppInquiryMessage(checkIn, checkOut, guests, lang);
   const waInquiryUrl = `https://wa.me/${VILLA_INFO.phoneRaw}?text=${encodeURIComponent(waInquiryText)}`;
   const featureList = lang === 'ID' ? VILLA_SINGLE_UNIT.features : (VILLA_SINGLE_UNIT.featuresEn ?? VILLA_SINGLE_UNIT.features);
 
@@ -63,12 +55,12 @@ export const VillaSuites: React.FC<VillaSuitesProps> = ({
             <span>{lang === 'ID' ? 'Unit Villa Eksklusif' : 'Exclusive Private Villa'}</span>
           </div>
           <h2 className="text-3xl sm:text-4xl font-serif-luxury font-normal text-stone-950">
-            {lang === 'ID' ? 'Seluruh Bangunan Villa & Kolam Renang Privat' : 'Entire Private Pool Villa Sanctuary'}
+            {lang === 'ID' ? 'Satu Villa Utuh: Private Pool, Karaoke & View Sawah' : 'Entire Private Villa: Pool, Karaoke & Rice Field View'}
           </h2>
           <p className="text-stone-600 font-light text-sm sm:text-base leading-relaxed">
             {lang === 'ID'
-              ? 'Villa Parcodetna disewakan secara menyeluruh untuk menjamin 100% privasi Anda. Kolam renang pribadi, 3 kamar tidur queen, dapur lengkap, dan ruang santai hanya untuk rombongan Anda.'
-              : 'Our entire estate is reserved exclusively for your party, featuring an unshared private pool, 3 spacious bedrooms, full kitchen, and serene garden.'}
+              ? "Parco d'Etna Villa disewakan utuh untuk 6–8 tamu demi 100% privasi Anda: 3 kamar tidur dengan kamar mandi dalam, ruang keluarga + karaoke, dapur lengkap, balkon view sawah, dan private pool."
+              : "Parco d'Etna Villa is rented exclusively for 6–8 guests: 3 en-suite bedrooms, living room with karaoke, full kitchen, rice-field balcony, and unshared private pool."}
           </p>
         </div>
 
@@ -131,7 +123,7 @@ export const VillaSuites: React.FC<VillaSuitesProps> = ({
                 <div className="space-y-1 p-2 rounded-lg bg-stone-50/80 sm:bg-transparent">
                   <Bath className="w-4 h-4 mx-auto text-stone-600" />
                   <div className="text-[11px] text-stone-500 font-medium">{lang === 'ID' ? 'Kamar Mandi' : 'Bathrooms'}</div>
-                  <div className="text-xs font-semibold text-stone-900">{lang === 'ID' ? '3 K. Mandi Air Hangat' : '3 Hot-Water Baths'}</div>
+                  <div className="text-xs font-semibold text-stone-900">{lang === 'ID' ? '3 K. Mandi Dalam' : '3 En-Suite Baths'}</div>
                 </div>
                 <div className="space-y-1 p-2 rounded-lg bg-stone-50/80 sm:bg-transparent">
                   <Users className="w-4 h-4 mx-auto text-stone-600" />
@@ -279,6 +271,17 @@ export const VillaSuites: React.FC<VillaSuitesProps> = ({
               {/* CTAs */}
               <div className="mt-6 pt-4 border-t border-stone-200/80 space-y-2.5">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  {/* WhatsApp Direct Button */}
+                  <a
+                    href={waInquiryUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="py-3 px-4 rounded-lg bg-emerald-700 hover:bg-emerald-600 text-white font-semibold text-xs tracking-wide transition-all shadow-sm hover:shadow flex items-center justify-center gap-1.5 text-center"
+                  >
+                    <MessageCircle className="w-4 h-4 shrink-0" />
+                    <span>{lang === 'ID' ? 'Tanya & Booking via WhatsApp' : 'Ask & Book via WhatsApp'}</span>
+                  </a>
+
                   {/* Agoda Direct Button with dynamic stay dates */}
                   <a
                     href={agodaLiveUrl}
@@ -286,28 +289,17 @@ export const VillaSuites: React.FC<VillaSuitesProps> = ({
                     rel="noopener noreferrer"
                     className="py-3 px-4 rounded-lg bg-[#E8D7BE] hover:bg-[#F3E5CE] text-stone-950 font-bold text-xs tracking-wider uppercase transition-all shadow-sm hover:shadow flex items-center justify-center gap-1.5 text-center"
                   >
-                    <span>{lang === 'ID' ? 'Pesan di Agoda Sekarang' : 'Book on Agoda Now'}</span>
-                    <ExternalLink className="w-3.5 h-3.5" />
-                  </a>
-
-                  {/* WhatsApp Direct Button */}
-                  <a
-                    href={waInquiryUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="py-3 px-4 rounded-lg bg-emerald-700 hover:bg-emerald-600 text-white font-medium text-xs tracking-wider uppercase transition-all shadow-sm hover:shadow flex items-center justify-center gap-1.5 text-center"
-                  >
-                    <MessageCircle className="w-4 h-4" />
-                    <span>{lang === 'ID' ? 'Reservasi via WhatsApp' : 'Book via WhatsApp'}</span>
+                    <span>{lang === 'ID' ? 'Pesan Agoda' : 'Book Agoda'}</span>
+                    <ExternalLink className="w-3.5 h-3.5 shrink-0" />
                   </a>
                 </div>
 
-                <div className="flex items-center justify-center gap-2 text-[11px] text-stone-500">
+                <div className="flex items-center justify-center gap-2 text-[11px] text-stone-600 text-center">
                   <ShieldCheck className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
                   <span>
                     {lang === 'ID'
-                      ? 'Konfirmasi instan dan aman melalui kemitraan resmi Agoda'
-                      : 'Instant and secure confirmation via official Agoda partnership'}
+                      ? 'Booking langsung lebih mudah untuk rombongan dan request khusus.'
+                      : 'Direct booking is easier for groups and special requests.'}
                   </span>
                 </div>
               </div>

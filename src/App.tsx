@@ -13,17 +13,19 @@ import { FaqSection } from './components/FaqSection';
 import { Footer } from './components/Footer';
 import { FloatingWhatsApp } from './components/FloatingWhatsApp';
 import { BackToTop } from './components/BackToTop';
-import { getLocalDateOffset, addDaysToDateString } from './data/villaData';
+import { getLocalDateOffset, getDefaultWeekdayDates, addDaysToDateString } from './data/villaData';
 
 export default function App() {
   const [currency, setCurrency] = useState<'IDR' | 'USD'>('IDR');
   const [lang, setLang] = useState<'ID' | 'EN'>('ID');
 
   // Shared booking state synchronized across Hero, VillaSuites, and WhatsAppBookingSection
+  // Default dates always fall on normal weekdays (outside Nataru peak season)
   const todayStr = getLocalDateOffset(0);
-  const [checkIn, setCheckIn] = useState(() => getLocalDateOffset(2));
-  const [checkOut, setCheckOut] = useState(() => getLocalDateOffset(5));
-  const [guests, setGuests] = useState(4);
+  const [defaultDates] = useState(() => getDefaultWeekdayDates());
+  const [checkIn, setCheckIn] = useState(defaultDates.checkIn);
+  const [checkOut, setCheckOut] = useState(defaultDates.checkOut);
+  const [guests, setGuests] = useState(6);
 
   const handleCheckInChange = (val: string) => {
     if (!val) return;
@@ -67,7 +69,7 @@ export default function App() {
         {/* Dedicated Agoda Direct Integration & Trust Banner */}
         <AgodaIntegrationBanner lang={lang} />
 
-        {/* About Villa Parcodetna Yogyakarta */}
+        {/* About Parco d'Etna Villa */}
         <AboutSection lang={lang} />
 
         {/* Villa Units & Suites Showcase */}

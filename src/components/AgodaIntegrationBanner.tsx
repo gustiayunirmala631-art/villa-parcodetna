@@ -25,8 +25,8 @@ export const AgodaIntegrationBanner: React.FC<AgodaProps> = ({ lang }) => {
                   Official Partner on Agoda
                 </span>
                 <span className="text-stone-400 text-xs font-mono">
-                  Rating: <strong className="text-emerald-400">{VILLA_INFO.agodaScore} / 10</strong>{' '}
-                  {lang === 'ID' ? 'Luar Biasa (Exceptional)' : 'Exceptional'}
+                  Rating: <strong className="text-emerald-400">★ {lang === 'ID' ? VILLA_INFO.agodaScoreDisplayId : VILLA_INFO.agodaScore} / 10</strong>{' '}
+                  {lang === 'ID' ? 'Spektakuler' : 'Spectacular'}
                 </span>
               </div>
 
@@ -38,8 +38,8 @@ export const AgodaIntegrationBanner: React.FC<AgodaProps> = ({ lang }) => {
 
               <p className="text-sm text-stone-300 max-w-2xl font-light leading-relaxed">
                 {lang === 'ID'
-                  ? 'Untuk kenyamanan dan efisiensi reservasi Anda, Villa Parcodetna terintegrasi langsung dengan platform Agoda. Dapatkan konfirmasi instan, jaminan harga terbaik, dan berbagai metode pembayaran yang aman.'
-                  : 'For utmost security and convenience, Villa Parcodetna is directly integrated with Agoda. Enjoy instant voucher confirmation, best price guarantee, and flexible payment options.'}
+                  ? "Untuk kenyamanan dan efisiensi reservasi Anda, Parco d'Etna Villa terintegrasi langsung dengan platform Agoda. Dapatkan konfirmasi instan, jaminan harga terbaik, dan berbagai metode pembayaran yang aman."
+                  : "For utmost security and convenience, Parco d'Etna Villa is directly integrated with Agoda. Enjoy instant voucher confirmation, best price guarantee, and flexible payment options."}
               </p>
 
               {/* 4 Trust Pillars */}

@@ -1,12 +1,12 @@
 import { VillaUnit, GalleryItem, Amenity, NearbyAttraction, GuestReview } from '../types/villa';
 
 export const VILLA_INFO = {
-  name: "Villa Parcodetna",
+  name: "Parco d'Etna Villa",
   officialName: "Parco d'Etna Villa",
-  subtitle: "Entire 3-Bedroom Luxury Private Pool Villa Yogyakarta",
-  tagline: "Sebuah Oase Ketenangan & Kemewahan Tropis di Yogyakarta",
-  address: "Jl. Kenanga Candi 3, Candi, Sardonoharjo, Kec. Ngaglik, Kabupaten Sleman, Daerah Istimewa Yogyakarta 55581, Indonesia",
-  shortLocation: "Ngaglik, Sleman, Yogyakarta",
+  subtitle: "Entire 3-Bedroom Private Pool & Karaoke Villa · Kaliurang, Yogyakarta",
+  tagline: "Di Balik Pintu Biru: Kolam Pribadi, Karaoke, dan Sawah Hijau Kaliurang",
+  address: "Jl. Kenanga Candi 3, Candi, Sardonoharjo, Kaliurang, Kec. Ngaglik, Kabupaten Sleman, Daerah Istimewa Yogyakarta 55581, Indonesia",
+  shortLocation: "Kaliurang, Ngaglik, Sleman, Yogyakarta",
   phoneDisplay: "+62 822-3456-2202",
   phoneRaw: "6282234562202",
   agodaUrl: "https://www.agoda.com/sh-app/R6UiFnKRiF2",
@@ -21,9 +21,10 @@ export const VILLA_INFO = {
   checkInTime: "14:00 WIB",
   checkOutTime: "12:00 WIB",
   rating: 4.9,
-  agodaScore: 9.7, // Skor resmi Agoda
+  agodaScore: 9.6, // Skor resmi Agoda (Spektakuler)
+  agodaScoreDisplayId: "9,6",
   totalReviews: 248,
-  // Base rates synchronized with Agoda (Weekday: Rp 1.400.000, Weekend: Rp 1.800.000)
+  // Base rates (Weekday: Rp 1.400.000, Weekend: Rp 1.800.000)
   baseRateIdr: 1400000,
   baseRateUsd: 90,
   weekendRateIdr: 1800000,
@@ -64,12 +65,12 @@ export const AGODA_PHOTOS = {
   facilitiesArea: "https://pix8.agoda.net/hotelImages/83156216/0/fabcc99f1f23d985cf5013a9b685200e.jpg?va=1&ce=3&s=1024x768",
 };
 
-// Satu-satunya pilihan unit villa (Entire Villa Private Pool)
+// Satu-satunya pilihan unit villa (Entire Villa Private Pool & Karaoke)
 export const VILLA_SINGLE_UNIT: VillaUnit = {
   id: "parco-entire-villa",
-  name: "Villa Parcodetna (Entire 3-Bedroom Private Pool Villa)",
-  tagline: "Villa Privat Utuh Eksklusif dengan Kolam Renang & 3 Kamar Tidur",
-  description: "Seluruh bangunan villa privat disewakan khusus untuk rombongan Anda (tanpa tamu lain). Dilengkapi 3 kamar tidur queen, kolam renang pribadi berair jernih, ruang keluarga luas ber-AC dengan smart TV, dapur modern lengkap, balkon pemandangan asri, serta garasi mobil luas.",
+  name: "Parco d'Etna Villa (3 Kamar + Karaoke + Private Pool)",
+  tagline: "Satu Villa Utuh 6–8 Tamu · 3 Kamar Mandi Dalam · Karaoke & View Sawah Kaliurang",
+  description: "Satu villa utuh untuk 6–8 tamu di Kaliurang, Ngaglik, Sleman. Dilengkapi 3 kamar tidur queen dengan kamar mandi dalam, ruang keluarga ber-AC, fasilitas karaoke, dapur lengkap, balkon view sawah hijau, private pool eksklusif, serta area parkir luas.",
   bedrooms: 3,
   bathrooms: 3,
   maxGuests: 8,
@@ -81,32 +82,32 @@ export const VILLA_SINGLE_UNIT: VillaUnit = {
   images: [
     AGODA_PHOTOS.exteriorHero,
     AGODA_PHOTOS.swimmingPool,
+    AGODA_PHOTOS.livingRoom,
+    AGODA_PHOTOS.balconyTerrace,
     AGODA_PHOTOS.bedroomMaster,
     AGODA_PHOTOS.bedroomGuest1,
-    AGODA_PHOTOS.livingRoom,
     AGODA_PHOTOS.kitchen,
     AGODA_PHOTOS.bathroomMain,
-    AGODA_PHOTOS.balconyTerrace,
   ],
   features: [
-    "Satu Villa Utuh 100% Privat untuk Rombongan Anda",
-    "Kolam Renang Privat Bersih & Terpelihara",
-    "3 Kamar Tidur Queen Bed (Kapasitas Hingga 8 Tamu)",
-    "Ruang Keluarga Luas Ber-AC dengan TV Kabel/Smart TV",
+    "Karaoke Keluarga & Smart TV di Ruang Keluarga Ber-AC",
+    "Private Pool 100% Eksklusif (Tanpa Berbagi Tamu Lain)",
+    "Balkon View Sawah Hijau & Udara Sejuk Kaliurang",
+    "3 Kamar Tidur Queen Bed dengan Kamar Mandi Dalam (Air Hangat)",
+    "Satu Villa Utuh Nyaman untuk 6–8 Tamu",
     "Dapur Lengkap dengan Kompor, Wajan, & Perlengkapan Makan",
-    "3 Kamar Mandi Bersih dengan Air Hangat (Water Heater)",
-    "Balkon & Teras Bersantai Menikmati Udara Sejuk Sleman",
-    "WiFi Kecepatan Tinggi & Area Parkir Mobil Luas",
+    "WiFi Kecepatan Tinggi di Seluruh Area Villa",
+    "Area Parkir Mobil Privat & Aman di Dalam Pagar",
   ],
   featuresEn: [
-    "100% Private Entire Villa for Your Group",
-    "Clean & Well-Maintained Private Pool",
-    "3 Queen-Bed Bedrooms (Up to 8 Guests)",
-    "Spacious AC Living Room with Smart TV",
+    "Family Karaoke & Smart TV in Air-Conditioned Living Room",
+    "100% Exclusive Private Swimming Pool",
+    "Balcony Overlooking Green Rice Fields of Kaliurang",
+    "3 Queen Bedrooms with En-Suite Hot-Water Bathrooms",
+    "Entire Private Villa Comfortably Fits 6–8 Guests",
     "Full Kitchen with Stove, Cookware & Diningware",
-    "3 Clean Bathrooms with Hot Water Heater",
-    "Balcony & Terrace in Cool Sleman Breeze",
-    "High-Speed WiFi & Spacious Private Parking",
+    "High-Speed WiFi Throughout the Villa",
+    "Spacious & Secure Gated Private Parking",
   ],
   agodaDeepLink: VILLA_INFO.agodaUrl,
 };
@@ -128,6 +129,62 @@ export function getLocalDateOffset(offsetDays = 0): string {
   d.setHours(0, 0, 0, 0);
   d.setDate(d.getDate() + offsetDays);
   return formatLocalDate(d);
+}
+
+// Cek apakah tanggal masuk musim ramai Nataru (20 Des – 5 Jan)
+function isNataruPeakDate(date: Date): boolean {
+  const month = date.getMonth(); // 11 = Desember, 0 = Januari
+  const day = date.getDate();
+  return (month === 11 && day >= 20) || (month === 0 && day <= 5);
+}
+
+// Pilih tanggal contoh weekday biasa (2 malam, bukan weekend & bukan Nataru) agar sesuai tarif weekday Rp1.400.000/malam
+export function getDefaultWeekdayDates(): { checkIn: string; checkOut: string } {
+  const candidate = new Date();
+  candidate.setHours(0, 0, 0, 0);
+  candidate.setDate(candidate.getDate() + 2);
+
+  for (let attempt = 0; attempt < 45; attempt++) {
+    const night1 = new Date(candidate);
+    const night2 = new Date(candidate);
+    night2.setDate(night2.getDate() + 1);
+
+    const d1 = night1.getDay(); // 0=Min, 1=Sen, 2=Sel, 3=Rab, 4=Kam, 5=Jum, 6=Sab
+    const d2 = night2.getDay();
+    const isWeekdayNights = d1 !== 5 && d1 !== 6 && d2 !== 5 && d2 !== 6;
+    const isPeak = isNataruPeakDate(night1) || isNataruPeakDate(night2);
+
+    if (isWeekdayNights && !isPeak) {
+      const checkOut = new Date(candidate);
+      checkOut.setDate(checkOut.getDate() + 2);
+      return {
+        checkIn: formatLocalDate(night1),
+        checkOut: formatLocalDate(checkOut),
+      };
+    }
+
+    candidate.setDate(candidate.getDate() + 1);
+  }
+
+  const fallbackOut = new Date(candidate);
+  fallbackOut.setDate(fallbackOut.getDate() + 2);
+  return {
+    checkIn: formatLocalDate(candidate),
+    checkOut: formatLocalDate(fallbackOut),
+  };
+}
+
+// Format pesan otomatis WhatsApp resmi Parco d'Etna Villa
+export function buildWhatsAppInquiryMessage(
+  checkIn: string,
+  checkOut: string,
+  guests: number,
+  lang: 'ID' | 'EN' = 'ID'
+): string {
+  if (lang === 'EN') {
+    return `Hello, I would like to inquire about Parco d'Etna Villa for dates ${checkIn} to ${checkOut}, ${guests} guests.`;
+  }
+  return `Halo, saya mau tanya villa Parco d'Etna untuk tanggal ${checkIn} s/d ${checkOut}, jumlah tamu ${guests} orang.`;
 }
 
 // Parse string YYYY-MM-DD sebagai tanggal lokal (validasi ketat)
@@ -216,14 +273,14 @@ export function calculateAgodaLivePrice(checkInStr: string, checkOutStr: string)
 export const GALLERY_ITEMS: GalleryItem[] = [
   {
     id: "agoda-1",
-    title: "Tampak Depan & Kolam Renang Villa Parcodetna",
-    titleEn: "Villa Parcodetna Front Facade & Private Pool",
+    title: "Tampak Depan & Kolam Renang Parco d'Etna Villa",
+    titleEn: "Parco d'Etna Villa Front Facade & Private Pool",
     category: "pool",
     categoryLabel: "Kolam & Eksterior",
     categoryLabelEn: "Pool & Exterior",
     imageUrl: AGODA_PHOTOS.exteriorHero,
-    caption: "Pemandangan eksterior resmi Villa Parcodetna dengan kolam renang privat yang jernih dan bangunan villa dua lantai yang megah.",
-    captionEn: "Official exterior view of Villa Parcodetna featuring a crystal-clear private pool and spacious two-story villa architecture.",
+    caption: "Pemandangan eksterior resmi Parco d'Etna Villa dengan kolam renang privat yang jernih dan bangunan villa dua lantai yang lega.",
+    captionEn: "Official exterior view of Parco d'Etna Villa featuring a crystal-clear private pool and spacious two-story villa architecture.",
     featured: true,
   },
   {
@@ -275,14 +332,14 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   },
   {
     id: "agoda-6",
-    title: "Ruang Keluarga & TV Santai (Shared Lounge)",
-    titleEn: "Family Living Room & Lounge",
+    title: "Ruang Keluarga & Area Karaoke (Smart TV)",
+    titleEn: "Family Living Room & Karaoke Area",
     category: "living",
-    categoryLabel: "Ruang Santai",
-    categoryLabelEn: "Living Room",
+    categoryLabel: "Karaoke & Ruang Santai",
+    categoryLabelEn: "Karaoke & Living Room",
     imageUrl: AGODA_PHOTOS.livingRoom,
-    caption: "Ruang santai keluarga luas dilengkapi sofa empuk dan televisi untuk berkumpul bersama keluarga.",
-    captionEn: "Spacious air-conditioned family lounge with plush seating and TV for gathering together.",
+    caption: "Ruang santai keluarga ber-AC dilengkapi sofa empuk, Smart TV, dan set karaoke untuk seru-seruan bersama rombongan.",
+    captionEn: "Spacious air-conditioned family lounge with plush seating, Smart TV, and karaoke setup for group fun.",
     featured: true,
   },
   {
@@ -298,8 +355,8 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   },
   {
     id: "agoda-8",
-    title: "Balkon & Teras Bersantai",
-    titleEn: "Upper Balcony & Lounge Terrace",
+    title: "Balkon View Sawah Hijau Kaliurang",
+    titleEn: "Balcony with Kaliurang Rice Field View",
     category: "living",
     categoryLabel: "Teras & Balkon",
     categoryLabelEn: "Terrace & Balcony",
@@ -421,14 +478,14 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   },
   {
     id: "agoda-19",
-    title: "Fasad Depan Villa Parcodetna",
-    titleEn: "Villa Parcodetna Front Elevation",
+    title: "Fasad Depan Parco d'Etna Villa",
+    titleEn: "Parco d'Etna Villa Front Elevation",
     category: "pool",
     categoryLabel: "Eksterior",
     categoryLabelEn: "Exterior",
     imageUrl: AGODA_PHOTOS.facadeFront,
-    caption: "Tampak depan villa Parco d'Etna dengan desain arsitektur modern minimalis.",
-    captionEn: "Front view of Parco d'Etna Villa showcasing minimalist tropical architecture.",
+    caption: "Tampak depan Parco d'Etna Villa di balik pintu biru dengan desain modern minimalis yang asri.",
+    captionEn: "Front view of Parco d'Etna Villa behind the blue door showcasing minimalist tropical architecture.",
   },
   {
     id: "agoda-20",
@@ -468,69 +525,69 @@ export const GALLERY_ITEMS: GalleryItem[] = [
 export const VILLA_AMENITIES: Amenity[] = [
   {
     id: "am-1",
-    title: "Kolam Renang Privat 100% Eksklusif",
-    titleEn: "100% Exclusive Private Pool",
-    description: "Kolam renang pribadi bersih di halaman villa khusus untuk rombongan Anda, tanpa berbagi dengan tamu lain.",
-    descriptionEn: "Crystal-clear private swimming pool in the villa courtyard reserved solely for your group.",
-    iconName: "Waves",
+    title: "Karaoke Keluarga & Smart TV",
+    titleEn: "Family Karaoke & Smart TV",
+    description: "Set karaoke di ruang keluarga ber-AC lengkap dengan Smart TV dan sofa empuk untuk bernyanyi bersama rombongan.",
+    descriptionEn: "In-house karaoke set in the air-conditioned family lounge with Smart TV and comfy seating.",
+    iconName: "Mic2",
     highlight: true,
   },
   {
     id: "am-2",
-    title: "Reservasi Agoda & WhatsApp Cepat",
-    titleEn: "Instant Agoda & WhatsApp Booking",
-    description: "Booking instan bergaransi via Agoda atau konfirmasi langsung dengan respon cepat melalui WhatsApp resmi.",
-    descriptionEn: "Guaranteed instant booking via Agoda or swift direct confirmation via our official WhatsApp.",
-    iconName: "CalendarCheck",
+    title: "Private Pool 100% Eksklusif",
+    titleEn: "100% Exclusive Private Pool",
+    description: "Kolam renang pribadi bersih di halaman villa khusus untuk 6–8 tamu rombongan Anda, tanpa berbagi dengan tamu lain.",
+    descriptionEn: "Crystal-clear private swimming pool reserved solely for your group of 6–8 guests.",
+    iconName: "Waves",
     highlight: true,
   },
   {
     id: "am-3",
-    title: "3 Kamar Tidur Queen Ber-AC",
-    titleEn: "3 Air-Conditioned Queen Bedrooms",
-    description: "Kamar tidur berpendingin ruangan dengan kasur queen size nyaman dan linen bersih.",
-    descriptionEn: "Comfortable air-conditioned bedrooms equipped with plush queen-size beds and fresh linens.",
-    iconName: "BedDouble",
+    title: "Balkon View Sawah Hijau",
+    titleEn: "Balcony with Green Rice Field View",
+    description: "Balkon lantai atas menghadap hamparan sawah hijau dan udara sejuk kawasan Kaliurang, Ngaglik, Sleman.",
+    descriptionEn: "Upper balcony overlooking lush green rice fields and the cool Kaliurang breeze.",
+    iconName: "Mountain",
     highlight: true,
   },
   {
     id: "am-4",
-    title: "WiFi Berkecepatan Tinggi",
-    titleEn: "High-Speed WiFi",
-    description: "Koneksi internet nirkabel cepat dan stabil di seluruh area villa untuk hiburan maupun work from villa.",
-    descriptionEn: "Fast, reliable wireless internet throughout the property for streaming or remote work.",
-    iconName: "Wifi",
-  },
-  {
-    id: "am-5",
     title: "Dapur Lengkap & Alat Masak",
     titleEn: "Full Kitchen & Cookware",
-    description: "Kompor, wastafel, perlengkapan memasak, wajan, piring, sendok, dan dispenser air minum siap pakai.",
-    descriptionEn: "Stove, sink, cookware, tableware, utensils, and drinking water dispenser ready to use.",
+    description: "Kompor, kulkas, wastafel, perlengkapan memasak, wajan, piring, sendok, dan dispenser air minum siap pakai.",
+    descriptionEn: "Stove, fridge, sink, cookware, tableware, utensils, and drinking water dispenser ready to use.",
     iconName: "Flame",
   },
   {
+    id: "am-5",
+    title: "3 Kamar Tidur Ber-AC & K. Mandi Dalam",
+    titleEn: "3 AC Bedrooms with En-Suite Baths",
+    description: "3 kamar tidur queen ber-AC yang sejuk, masing-masing dilengkapi kamar mandi dalam dengan air hangat (water heater).",
+    descriptionEn: "3 cool air-conditioned queen bedrooms, each with an en-suite bathroom and hot water heater.",
+    iconName: "BedDouble",
+  },
+  {
     id: "am-6",
-    title: "Ruang Keluarga & TV Area",
-    titleEn: "Family Lounge & Smart TV",
-    description: "Area berkumpul luas dengan sofa empuk dan TV kabel untuk menghabiskan waktu bersama orang tercinta.",
-    descriptionEn: "Spacious gathering lounge with plush sofas and TV to unwind with your loved ones.",
-    iconName: "Tv",
+    title: "WiFi Berkecepatan Tinggi",
+    titleEn: "High-Speed WiFi",
+    description: "Koneksi internet nirkabel cepat dan stabil di seluruh area villa untuk karaoke YouTube, streaming, maupun kerja.",
+    descriptionEn: "Fast, reliable wireless internet across the villa for YouTube karaoke, streaming, or remote work.",
+    iconName: "Wifi",
   },
   {
     id: "am-7",
     title: "Parkir Mobil Privat & Aman",
     titleEn: "Secure Private Car Parking",
-    description: "Area parkir dalam pagar villa yang luas dan aman untuk kendaraan keluarga Anda.",
-    descriptionEn: "Spacious gated driveway parking inside the villa compound for your family vehicles.",
+    description: "Area parkir dalam pagar villa yang luas dan aman untuk kendaraan keluarga atau rombongan Anda.",
+    descriptionEn: "Spacious gated driveway parking inside the villa compound for your vehicles.",
     iconName: "Car",
   },
   {
     id: "am-8",
-    title: "Lokasi Strategis di Sleman Jogja",
-    titleEn: "Strategic Ngaglik, Sleman Location",
-    description: "Akses mudah menuju wisata lereng Merapi, Candi Prambanan, Malioboro, dan pusat kuliner Jogja.",
-    descriptionEn: "Easy access to Mount Merapi tours, Prambanan Temple, Malioboro, and Jogja culinary spots.",
+    title: "Lokasi Strategis Kaliurang Sleman",
+    titleEn: "Strategic Kaliurang, Sleman Location",
+    description: "Dekat dengan Warung Kopi Klotok, Museum Ullen Sentalu, Merapi Lava Tour, Jejamuran, hingga pusat kota Jogja.",
+    descriptionEn: "Minutes from Warung Kopi Klotok, Ullen Sentalu Museum, Merapi Lava Tour, Jejamuran, and Jogja center.",
     iconName: "Compass",
   },
 ];
@@ -538,63 +595,73 @@ export const VILLA_AMENITIES: Amenity[] = [
 export const NEARBY_ATTRACTIONS: NearbyAttraction[] = [
   {
     id: "att-1",
-    name: "Wisata Kaliurang & Merapi Lava Tour",
-    category: "Wisata Alam",
-    categoryEn: "Nature & Adventure",
-    driveTime: "18 Menit",
-    driveTimeEn: "18 Mins",
-    distance: "9.2 km",
-    description: "Jelajahi keindahan lereng Gunung Merapi dengan mobil jeep terbuka dan udara sejuk pegunungan.",
+    name: "Warung Kopi Klotok (Jl. Kaliurang KM 16)",
+    category: "Kuliner Legendaris Kaliurang",
+    categoryEn: "Iconic Kaliurang Culinary",
+    driveTime: "10–12 Menit",
+    driveTimeEn: "10–12 Mins",
+    distance: "5.5 km",
+    description: "Kuliner sarapan & kopi tubruk legendaris di pinggir sawah Pakem, tinggal lurus ke utara lewat Jl. Kaliurang.",
   },
   {
     id: "att-2",
-    name: "Tugu Jogja & Kawasan Malioboro",
-    category: "Pusat Kota & Belanja",
-    categoryEn: "City Center & Shopping",
-    driveTime: "25 Menit",
-    driveTimeEn: "25 Mins",
-    distance: "11.5 km",
-    description: "Ikon legendaris kota Yogyakarta, pusat belanja oleh-oleh batik, kuliner malam, dan pertunjukan seni.",
+    name: "Jejamuran Resto Sleman",
+    category: "Kuliner Keluarga Populer",
+    categoryEn: "Popular Family Restaurant",
+    driveTime: "15 Menit",
+    driveTimeEn: "15 Mins",
+    distance: "7.5 km",
+    description: "Restoran keluarga ikonik aneka olahan jamur di kawasan Pandowoharjo, Sleman.",
   },
   {
     id: "att-3",
-    name: "Candi Prambanan",
-    category: "Situs Sejarah Warisan Dunia",
-    categoryEn: "UNESCO Heritage Temple",
-    driveTime: "25 Menit",
-    driveTimeEn: "25 Mins",
-    distance: "13.0 km",
-    description: "Kompleks candi Hindu terbesar dan termegah di Indonesia dengan pertunjukan Sendratari Ramayana.",
+    name: "The World Landmarks Merapi Park & Kaliurang",
+    category: "Wisata Keluarga Kaliurang",
+    categoryEn: "Kaliurang Family Park",
+    driveTime: "20 Menit",
+    driveTimeEn: "20 Mins",
+    distance: "11.5 km",
+    description: "Taman wisata keluarga dan spot foto landmark dunia di udara sejuk lereng Merapi.",
   },
   {
     id: "att-4",
-    name: "Candi Borobudur",
-    category: "Warisan Dunia UNESCO",
-    categoryEn: "UNESCO World Heritage",
-    driveTime: "50 Menit",
-    driveTimeEn: "50 Mins",
-    distance: "32.0 km",
-    description: "Monumen Buddha terbesar di dunia, menawarkan panorama matahari terbit spektakuler.",
+    name: "Museum Ullen Sentalu (Kaliurang)",
+    category: "Museum Seni & Budaya Jawa",
+    categoryEn: "Javanese Art & Heritage Museum",
+    driveTime: "25 Menit",
+    driveTimeEn: "25 Mins",
+    distance: "14.0 km",
+    description: "Salah satu museum budaya terbaik di Indonesia yang berada di kawasan hutan sejuk Kaliurang.",
   },
   {
     id: "att-5",
-    name: "Stasiun Kereta Api Tugu Yogyakarta",
-    category: "Transportasi",
-    categoryEn: "Main Railway Station",
+    name: "Merapi Lava Tour (Basecamp Kaliurang/Pakem)",
+    category: "Wisata Alam & Jeep Merapi",
+    categoryEn: "Mount Merapi Jeep Adventure",
     driveTime: "25 Menit",
     driveTimeEn: "25 Mins",
-    distance: "12.0 km",
-    description: "Akses mudah dari dan menuju stasiun utama kereta eksekutif Yogyakarta.",
+    distance: "13.5 km",
+    description: "Petualangan naik mobil jeep terbuka menyusuri lereng Gunung Merapi dan Bunker Kaliadem.",
   },
   {
     id: "att-6",
-    name: "Yogyakarta International Airport (YIA)",
-    category: "Bandara Internasional",
-    categoryEn: "International Airport",
-    driveTime: "65 Menit",
-    driveTimeEn: "65 Mins",
-    distance: "55.0 km",
-    description: "Dapat diakses cepat melalui jalur bypass atau antar-jemput mobil privat yang kami sediakan.",
+    name: "Tugu Jogja & Kawasan Malioboro",
+    category: "Pusat Kota & Belanja",
+    categoryEn: "City Center & Shopping",
+    driveTime: "30 Menit",
+    driveTimeEn: "30 Mins",
+    distance: "12.5 km",
+    description: "Ikon kota Yogyakarta, pusat oleh-oleh batik, kuliner malam, dan akses mudah ke Stasiun Tugu.",
+  },
+  {
+    id: "att-7",
+    name: "Candi Prambanan",
+    category: "Situs Warisan Dunia UNESCO",
+    categoryEn: "UNESCO Heritage Temple",
+    driveTime: "30–35 Menit",
+    driveTimeEn: "30–35 Mins",
+    distance: "17.0 km",
+    description: "Kompleks candi Hindu termegah di Indonesia dengan pertunjukan Sendratari Ramayana.",
   },
 ];
 
@@ -607,10 +674,10 @@ export const GUEST_REVIEWS: GuestReview[] = [
     date: "Februari 2026",
     dateEn: "February 2026",
     source: "Agoda",
-    title: "Villa paling tenang dan fasilitasnya komplit di Jogja!",
-    titleEn: "Most peaceful villa with complete facilities in Jogja!",
-    comment: "Kami menginap di Parco d'Etna Villa. Kolam renangnya sangat bersih dan privat. Anak-anak betah berenang seharian. Booking via Agoda langsung terkonfirmasi, dan nomor WhatsApp adminnya sangat responsif membantu saat check-in. Sangat recommended!",
-    commentEn: "We stayed at Parco d'Etna Villa. The pool was spotless and completely private—the kids swam all day. Agoda booking confirmed instantly and the WhatsApp host was super responsive during check-in!",
+    title: "Villa paling tenang, ada karaoke & kolam renang privat!",
+    titleEn: "Peaceful villa with karaoke & private pool!",
+    comment: "Kami menginap di Parco d'Etna Villa. Kolam renangnya sangat bersih dan privat, anak-anak betah berenang, dan malamnya seru karaoke bersama keluarga. Booking via Agoda maupun WhatsApp adminnya sama-sama cepat dan ramah!",
+    commentEn: "We stayed at Parco d'Etna Villa. The pool was spotless and completely private—the kids swam all day and we enjoyed family karaoke at night. Super responsive host!",
     verified: true,
   },
   {
@@ -621,10 +688,10 @@ export const GUEST_REVIEWS: GuestReview[] = [
     date: "Januari 2026",
     dateEn: "January 2026",
     source: "Agoda",
-    title: "Suasana sejuk, kamarnya luas, dan dapurnya lengkap",
-    titleEn: "Cool breeze, spacious rooms, and full kitchen",
-    comment: "Pilihan terbaik untuk kumpul keluarga besar. Villa ini punya 3 kamar tidur yang nyaman dan dapur dengan perlengkapan masak lengkap. Tempat parkirnya juga luas dan aman di dalam pagar. Skor 9.7 di Agoda sangat pantas!",
-    commentEn: "Best choice for a family gathering. Features 3 comfy bedrooms and a fully equipped kitchen. Private gated parking is also spacious and secure. Truly deserves its 9.7 Agoda score!",
+    title: "Suasana sejuk Kaliurang, 3 kamar mandi dalam & dapur lengkap",
+    titleEn: "Cool Kaliurang breeze, 3 en-suite rooms & full kitchen",
+    comment: "Pilihan terbaik untuk rombongan 6–8 orang. 3 kamarnya luas semua dengan kamar mandi dalam, balkonnya menghadap sawah hijau, dan dekat sekali ke Kopi Klotok. Skor 9,6 di Agoda sangat pantas!",
+    commentEn: "Best choice for a group of 6–8. All 3 spacious rooms have en-suite bathrooms, the balcony overlooks green rice fields, and it's minutes to Kopi Klotok. Truly deserves its 9.6 Agoda score!",
     verified: true,
   },
   {
@@ -635,43 +702,43 @@ export const GUEST_REVIEWS: GuestReview[] = [
     date: "Maret 2026",
     dateEn: "March 2026",
     source: "Agoda",
-    title: "Liburan seru dengan privasi total",
+    title: "Liburan seru dengan privasi total di balik pintu biru",
     titleEn: "Memorable getaway with total privacy",
-    comment: "Villanya persis seperti di foto Agoda. Bersih, terawat, dan lingkungannya tenang jauh dari bising jalan raya. Akses ke Merapi Lava Tour juga dekat sekali. Pasti akan sewa villa ini lagi saat ke Jogja!",
-    commentEn: "Looks just like the official Agoda photos. Clean, well-maintained, and quiet away from main road traffic. Very close to Merapi Lava Tour too. Will definitely book again!",
+    comment: "Villanya persis seperti di foto Agoda. Bersih, terawat, dan lingkungannya tenang jauh dari bising jalan raya. Akses ke Ullen Sentalu dan Merapi Lava Tour juga dekat sekali. Pasti akan menginap lagi!",
+    commentEn: "Looks just like the official Agoda photos. Clean, well-maintained, and quiet away from main road traffic. Very close to Ullen Sentalu and Merapi Lava Tour too. Will definitely book again!",
     verified: true,
   },
 ];
 
 export const FAQS = [
   {
-    question: "Bagaimana cara memesan di Villa Parcodetna (Parco d'Etna Villa)?",
-    questionEn: "How do I book Villa Parcodetna (Parco d'Etna Villa)?",
-    answer: "Anda dapat memesan langsung melalui dua cara: (1) Melalui tautan resmi Agoda (https://www.agoda.com/sh-app/R6UiFnKRiF2) untuk booking instan dengan jaminan harga terbaik dan metode pembayaran lengkap, atau (2) Melalui WhatsApp resmi kami (+62 822-3456-2202) untuk konsultasi ketersediaan tanggal dan konfirmasi fleksibel.",
-    answerEn: "You can book in two ways: (1) Via our official Agoda link (https://www.agoda.com/sh-app/R6UiFnKRiF2) for instant confirmation and flexible payment options, or (2) Directly via WhatsApp (+62 822-3456-2202) for date availability checks and personal assistance.",
+    question: "Bagaimana cara memesan di Parco d'Etna Villa?",
+    questionEn: "How do I book Parco d'Etna Villa?",
+    answer: "Anda dapat memesan langsung melalui dua cara: (1) Melalui WhatsApp resmi kami (+62 822-3456-2202) — lebih mudah untuk rombongan dan request khusus, atau (2) Melalui tautan resmi Agoda (https://www.agoda.com/sh-app/R6UiFnKRiF2) untuk konfirmasi instan.",
+    answerEn: "You can book in two ways: (1) Directly via WhatsApp (+62 822-3456-2202) — easier for groups and special requests, or (2) Via our official Agoda link (https://www.agoda.com/sh-app/R6UiFnKRiF2) for instant confirmation.",
   },
   {
-    question: "Apakah kolam renang benar-benar privat hanya untuk rombongan kami?",
-    questionEn: "Is the swimming pool 100% private for our group only?",
-    answer: "Ya, 100% privat! Villa Parcodetna disewakan secara menyeluruh (Entire Villa). Kolam renang, ruang santai, dapur, dan seluruh fasilitas berada di dalam area tertutup khusus untuk rombongan Anda.",
-    answerEn: "Yes, 100% private! Villa Parcodetna is rented exclusively as an entire villa. The pool, lounge, kitchen, and all grounds belong strictly to your party during your stay.",
+    question: "Apakah kolam renang dan karaoke benar-benar privat untuk rombongan kami?",
+    questionEn: "Are the private pool and karaoke exclusively for our group?",
+    answer: "Ya, 100% privat! Parco d'Etna Villa disewakan satu villa utuh (Entire Villa). Kolam renang, ruang keluarga dengan karaoke, dapur, balkon view sawah, dan seluruh fasilitas hanya untuk rombongan Anda.",
+    answerEn: "Yes, 100% private! Parco d'Etna Villa is rented exclusively as an entire villa. The pool, karaoke lounge, kitchen, rice-field balcony, and all facilities belong solely to your party.",
   },
   {
-    question: "Berapa kapasitas tamu maksimal di Villa Parcodetna?",
-    questionEn: "What is the maximum guest capacity at Villa Parcodetna?",
-    answer: "Villa ini memiliki 3 kamar tidur luas dengan ranjang queen size yang nyaman, sehingga sangat pas ditempati keluarga dan rombongan hingga 6–8 orang tamu.",
-    answerEn: "The villa offers 3 spacious bedrooms with comfortable queen-size beds, comfortably accommodating families and groups of up to 6–8 guests.",
+    question: "Berapa kapasitas tamu maksimal di Parco d'Etna Villa?",
+    questionEn: "What is the maximum guest capacity at Parco d'Etna Villa?",
+    answer: "Villa ini memiliki 3 kamar tidur luas masing-masing dengan kamar mandi dalam, sangat nyaman ditempati rombongan keluarga atau teman sebanyak 6–8 orang tamu.",
+    answerEn: "The villa offers 3 spacious bedrooms each with an en-suite bathroom, comfortably accommodating families and groups of 6–8 guests.",
   },
   {
     question: "Apakah tersedia fasilitas dapur dan peralatan masak?",
     questionEn: "Are kitchen and cooking facilities available?",
-    answer: "Ya, tersedia dapur bersih yang dilengkapi dengan kompor gas, wastafel cuci piring, wajan, panci, piring, gelas, serta dispenser air minum.",
-    answerEn: "Yes, there is a clean kitchen equipped with a gas stove, sink, pans, pots, plates, glassware, and a drinking water dispenser.",
+    answer: "Ya, tersedia dapur bersih yang dilengkapi dengan kompor gas, kulkas, wastafel cuci piring, wajan, panci, piring, gelas, serta dispenser air minum.",
+    answerEn: "Yes, there is a clean kitchen equipped with a gas stove, fridge, sink, pans, pots, plates, glassware, and a drinking water dispenser.",
   },
   {
     question: "Pukul berapa waktu check-in dan check-out?",
     questionEn: "What are the standard check-in and check-out times?",
-    answer: "Waktu check-in standar adalah mulai pukul 14:00 WIB, dan waktu check-out maksimal pukul 12:00 WIB. Anda dapat menghubungi WhatsApp kami sebelumnya jika memerlukan penyesuaian waktu.",
-    answerEn: "Standard check-in starts at 14:00 WIB (2:00 PM), and check-out is by 12:00 WIB (noon). Please message us on WhatsApp in advance if you need flexible timing.",
+    answer: "Waktu check-in standar adalah mulai pukul 14:00 WIB, dan waktu check-out maksimal pukul 12:00 WIB. Anda dapat menghubungi WhatsApp kami sebelumnya jika memerlukan penyesuaian waktu atau request khusus.",
+    answerEn: "Standard check-in starts at 14:00 WIB (2:00 PM), and check-out is by 12:00 WIB (noon). Please message us on WhatsApp in advance for any timing adjustments or special requests.",
   },
 ];

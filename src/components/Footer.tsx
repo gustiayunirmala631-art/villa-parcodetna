@@ -33,8 +33,8 @@ export const Footer: React.FC<FooterProps> = ({ lang }) => {
           {/* Brand Col */}
           <div className="lg:col-span-5 space-y-4">
             <div className="flex items-center gap-2">
-              <span className="font-serif-luxury text-2xl tracking-[0.2em] font-normal uppercase text-white">
-                Villa Parcodetna
+              <span className="font-serif-luxury text-2xl tracking-[0.18em] font-normal uppercase text-white">
+                Parco d'Etna Villa
               </span>
             </div>
             <p className="text-xs sm:text-sm text-stone-400 font-light leading-relaxed max-w-md">
@@ -74,7 +74,7 @@ export const Footer: React.FC<FooterProps> = ({ lang }) => {
             </h4>
             <ul className="space-y-2 text-xs font-light text-stone-400">
               <li><a href="#hero" className="hover:text-white transition-colors">{lang === 'ID' ? 'Beranda' : 'Home'}</a></li>
-              <li><a href="#about" className="hover:text-white transition-colors">{lang === 'ID' ? 'Tentang Villa Parcodetna' : 'About Villa Parcodetna'}</a></li>
+              <li><a href="#about" className="hover:text-white transition-colors">{lang === 'ID' ? "Tentang Parco d'Etna Villa" : "About Parco d'Etna Villa"}</a></li>
               <li><a href="#villas" className="hover:text-white transition-colors">{lang === 'ID' ? 'Pilihan Villa & Suite' : 'The Private Villa'}</a></li>
               <li><a href="#gallery" className="hover:text-white transition-colors">{lang === 'ID' ? 'Galeri Foto Eksklusif' : 'Exclusive Photo Gallery'}</a></li>
               <li><a href="#amenities" className="hover:text-white transition-colors">{lang === 'ID' ? 'Fasilitas & Layanan Butler' : 'Amenities & Butler'}</a></li>
@@ -127,7 +127,7 @@ export const Footer: React.FC<FooterProps> = ({ lang }) => {
         {/* Quiet Bottom Copyright */}
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between text-[11px] text-stone-500 gap-3 text-center sm:text-left">
           <div>
-            © {new Date().getFullYear()} Villa Parcodetna Yogyakarta.{' '}
+            © {new Date().getFullYear()} Parco d'Etna Villa · Kaliurang, Yogyakarta.{' '}
             {lang === 'ID' ? 'Seluruh hak cipta dilindungi undang-undang.' : 'All rights reserved.'}
           </div>
           <div className="flex flex-wrap items-center justify-center gap-4">
@@ -185,8 +185,8 @@ export const Footer: React.FC<FooterProps> = ({ lang }) => {
               <div className="text-xs sm:text-sm text-stone-300 space-y-2.5 leading-relaxed font-light">
                 <p>
                   {lang === 'ID'
-                    ? 'Villa Parcodetna Yogyakarta menghargai dan menjaga kerahasiaan data pribadi seluruh tamu. Data pemesanan yang dikirim melalui formulir WhatsApp hanya digunakan untuk konfirmasi ketersediaan dan persiapan masa inap Anda.'
-                    : 'Villa Parcodetna Yogyakarta respects and protects the privacy of every guest. Reservation details sent via WhatsApp are used solely for availability confirmation and preparing your stay.'}
+                    ? "Parco d'Etna Villa menghargai dan menjaga kerahasiaan data pribadi seluruh tamu. Data pemesanan yang dikirim melalui formulir WhatsApp hanya digunakan untuk konfirmasi ketersediaan dan persiapan masa inap Anda."
+                    : "Parco d'Etna Villa respects and protects the privacy of every guest. Reservation details sent via WhatsApp are used solely for availability confirmation and preparing your stay."}
                 </p>
                 <p>
                   {lang === 'ID'

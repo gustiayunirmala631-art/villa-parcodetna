@@ -18,8 +18,8 @@ export const AboutSection: React.FC<AboutProps> = ({ lang }) => {
             <div className="relative rounded-2xl overflow-hidden shadow-2xl aspect-4/3">
               <ImageWithFallback
                 src={AGODA_PHOTOS.swimmingPool}
-                alt="Villa Parcodetna Private Swimming Pool - Foto Resmi Agoda"
-                fallbackTitle="Villa Parcodetna Yogyakarta"
+                alt="Parco d'Etna Villa Private Swimming Pool - Foto Resmi Agoda"
+                fallbackTitle="Parco d'Etna Villa"
                 className="w-full h-full object-cover"
                 wrapperClassName="w-full h-full"
               />
@@ -29,7 +29,7 @@ export const AboutSection: React.FC<AboutProps> = ({ lang }) => {
             <div className="absolute -bottom-6 -right-4 sm:-right-6 w-1/2 rounded-xl overflow-hidden shadow-xl border-4 border-[#FDFBF7] aspect-4/3 hidden sm:block">
               <ImageWithFallback
                 src={AGODA_PHOTOS.bedroomMaster}
-                alt="Kamar Tidur Utama Villa Parcodetna - Foto Resmi Agoda"
+                alt="Kamar Tidur Utama Parco d'Etna Villa - Foto Resmi Agoda"
                 fallbackTitle="Master Suite Sanctuary"
                 className="w-full h-full object-cover"
                 wrapperClassName="w-full h-full"
@@ -40,10 +40,10 @@ export const AboutSection: React.FC<AboutProps> = ({ lang }) => {
             <div className="absolute top-4 left-4 bg-stone-900/85 backdrop-blur-md text-white p-2.5 sm:p-3.5 rounded-lg border border-white/10 text-xs">
               <div className="flex items-center gap-1.5 text-[#E8D7BE]">
                 <MapPin className="w-3.5 h-3.5 shrink-0" />
-                <span className="font-semibold tracking-wider uppercase text-[10px] sm:text-[11px]">Ngaglik, Sleman, Yogyakarta</span>
+                <span className="font-semibold tracking-wider uppercase text-[10px] sm:text-[11px]">Kaliurang, Ngaglik, Sleman</span>
               </div>
               <p className="text-stone-300 text-[10px] sm:text-[11px] mt-0.5">
-                {lang === 'ID' ? 'Suasana Sejuk Dekat Lereng Merapi' : 'Cool Breeze Near Mount Merapi'}
+                {lang === 'ID' ? 'View Sawah Hijau & Udara Sejuk Kaliurang' : 'Green Rice Fields & Cool Kaliurang Breeze'}
               </p>
             </div>
           </div>
@@ -53,19 +53,19 @@ export const AboutSection: React.FC<AboutProps> = ({ lang }) => {
           <div className="lg:col-span-6 space-y-6">
             <div className="flex items-center gap-2 text-xs uppercase tracking-[0.25em] text-[#A68352] font-semibold">
               <Sparkles className="w-3.5 h-3.5" />
-              <span>{lang === 'ID' ? 'Kisah Villa Parcodetna' : 'The Parcodetna Experience'}</span>
+              <span>{lang === 'ID' ? "Tentang Parco d'Etna Villa" : "The Parco d'Etna Experience"}</span>
             </div>
 
             <h2 className="text-3xl sm:text-4xl font-serif-luxury font-normal text-stone-950 tracking-tight leading-tight">
               {lang === 'ID' 
-                ? 'Harmoni Kemewahan Kontemporer dan Kehangatan Tradisi Jogja'
-                : 'A Harmonious Blend of Tropical Luxury & Javanese Warmth'}
+                ? 'Di Balik Pintu Biru: Liburan Privat yang Hangat di Kaliurang'
+                : 'Behind the Blue Door: A Warm Private Getaway in Kaliurang'}
             </h2>
 
             <p className="text-stone-700 font-light leading-relaxed text-sm sm:text-base">
               {lang === 'ID'
-                ? 'Terletak di kawasan asri Yogyakarta yang tenang, Villa Parcodetna diciptakan sebagai tempat peristirahatan privat bagi Anda yang merindukan kedamaian jauh dari hiruk-pikuk kota. Menggabungkan arsitektur paviliun tropis terbuka, kolam renang berair jernih, dan fasilitas modern berkelas dunia.'
-                : 'Nestled in the lush, serene corridor of Yogyakarta, Villa Parcodetna offers an exclusive sanctuary designed for discerning travelers. Featuring open-air living pavilions, private swimming pools, and understated luxury surrounded by tropical gardens.'}
+                ? "Terletak di kawasan asri Kaliurang, Ngaglik, Sleman, Parco d'Etna Villa dirancang sebagai tempat peristirahatan privat utuh bagi rombongan 6–8 tamu. Nikmati private pool, ruang keluarga dengan karaoke, balkon menghadap sawah hijau, dan 3 kamar tidur dengan kamar mandi dalam."
+                : "Nestled in the serene Kaliurang corridor of Ngaglik, Sleman, Parco d'Etna Villa is designed as an entire private getaway for 6–8 guests. Enjoy a private pool, family karaoke lounge, balcony overlooking green rice fields, and 3 en-suite bedrooms."}
             </p>
 
             <div className="space-y-3 pt-2">

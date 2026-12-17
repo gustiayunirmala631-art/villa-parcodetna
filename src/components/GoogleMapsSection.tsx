@@ -26,12 +26,14 @@ export const GoogleMapsSection: React.FC<MapsProps> = ({ lang }) => {
             <span>{lang === 'ID' ? 'Lokasi & Peta Google' : 'Location & Google Maps'}</span>
           </div>
           <h2 className="text-3xl sm:text-4xl font-serif-luxury font-normal text-stone-950">
-            {lang === 'ID' ? 'Temukan Villa Parcodetna di Yogyakarta' : 'Finding Villa Parcodetna Yogyakarta'}
+            {lang === 'ID'
+              ? "Lokasi Parco d'Etna Villa — Kaliurang, Ngaglik, Sleman"
+              : "Parco d'Etna Villa Location — Kaliurang, Ngaglik, Sleman"}
           </h2>
           <p className="text-stone-600 font-light text-sm sm:text-base leading-relaxed">
             {lang === 'ID'
-              ? 'Terletak strategis di kawasan asri Sleman - Yogyakarta, dekat dengan destinasi wisata lereng Merapi dan hanya hitungan menit dari jantung kota Jogja.'
-              : 'Conveniently situated in the green corridor of Yogyakarta, offering both quiet seclusion and seamless connectivity to iconic cultural landmarks.'}
+              ? 'Berlokasi di kawasan sejuk Kaliurang, Ngaglik, Sleman, Yogyakarta — hanya 10–12 menit ke Warung Kopi Klotok, dekat dengan Museum Ullen Sentalu, Jejamuran, serta mudah menjangkau pusat kota Jogja.'
+              : 'Situated in cool Kaliurang, Ngaglik, Sleman, Yogyakarta — just 10–12 minutes to Warung Kopi Klotok, close to Ullen Sentalu Museum, Jejamuran, and convenient to downtown Jogja.'}
           </p>
         </div>
 
@@ -43,7 +45,7 @@ export const GoogleMapsSection: React.FC<MapsProps> = ({ lang }) => {
             <div className="relative w-full h-[280px] sm:h-[380px] lg:h-[480px] rounded-xl overflow-hidden border border-stone-200 bg-stone-100">
               {/* Google Maps Embed iframe */}
               <iframe
-                title="Google Maps Lokasi Villa Parcodetna Yogyakarta"
+                title="Google Maps Lokasi Parco d'Etna Villa Kaliurang Yogyakarta"
                 src={VILLA_INFO.googleMapsEmbed}
                 width="100%"
                 height="100%"
@@ -58,8 +60,8 @@ export const GoogleMapsSection: React.FC<MapsProps> = ({ lang }) => {
               <div className="absolute top-3 left-3 bg-white/95 backdrop-blur-xs p-2 sm:p-2.5 rounded-lg border border-stone-200 shadow-md flex items-center gap-2 text-xs">
                 <MapPin className="w-4 h-4 text-[#A68352]" />
                 <div>
-                  <div className="font-semibold text-stone-900 text-xs sm:text-sm">Villa Parcodetna</div>
-                  <div className="text-[10px] text-stone-500">Yogyakarta, Indonesia</div>
+                  <div className="font-semibold text-stone-900 text-xs sm:text-sm">Parco d'Etna Villa</div>
+                  <div className="text-[10px] text-stone-500">Kaliurang, Ngaglik, Sleman, Yogyakarta</div>
                 </div>
               </div>
             </div>
@@ -92,10 +94,10 @@ export const GoogleMapsSection: React.FC<MapsProps> = ({ lang }) => {
               <div className="flex items-start justify-between gap-4">
                 <div>
                   <span className="text-[11px] uppercase tracking-wider text-[#A68352] font-semibold block">
-                    {lang === 'ID' ? 'Alamat Lengkap' : 'Full Address'}
+                    {lang === 'ID' ? 'Kaliurang, Ngaglik, Sleman, Yogyakarta' : 'Kaliurang, Ngaglik, Sleman, Yogyakarta'}
                   </span>
                   <h3 className="text-lg font-serif-luxury text-stone-950 mt-1">
-                    Villa Parcodetna
+                    Parco d'Etna Villa
                   </h3>
                   <p className="text-xs text-stone-600 mt-1 leading-relaxed">
                     {VILLA_INFO.address}
